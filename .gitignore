@@ -1,0 +1,18 @@
+# Environment-specific and secret-bearing files
+.env
+.env.*
+*.secret
+*.pfx
+*.cer
+*.pem
+*.key
+
+# Power Platform exports: inspect and approve before adding
+*.zip
+*.msapp
+*.data.zip
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
