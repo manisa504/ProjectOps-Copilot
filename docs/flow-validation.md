@@ -1,4 +1,4 @@
-# Power Automate validation workflow
+# Power Automate administrative relationship-validation workflow
 
 ## Flow
 
@@ -8,9 +8,11 @@
 
 Identify Project Activity records whose Project lookup is empty, resolve their candidate parent Project using a business identifier, and classify the match outcome before any bulk write is attempted.
 
+This is a separate, manually triggered administrative validation workflow. It is not the agent-callable `GetProjectRiskSummary` reporting workflow. See [Agent-callable project risk summary](agent-callable-risk-summary.md) for the published reporting path.
+
 ## Trigger
 
-Manual trigger for administrative execution. This is not the agent-callable portfolio-reporting flow.
+Manual trigger for administrative execution.
 
 ## Actions
 
@@ -63,7 +65,7 @@ The workflow tests whether the match count equals numeric `1`.
 - **Yes:** build a validation record for the unique candidate.
 - **No:** build an exception diagnostic for zero or multiple candidates.
 
-The exception diagnostic was designed to classify zero matches as “No matching project” and a non-zero non-unique result as “Multiple matching projects.”
+The exception diagnostic classifies zero matches as “No matching project” and a non-zero non-unique result as “Multiple matching projects.”
 
 ## Observed execution evidence
 
