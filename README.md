@@ -686,23 +686,6 @@ The eval responses show bracketed citation markers such as \[1\]. The instructio
 
 The Auto model and the Memory (preview) setting both change behavior between runs. Memory can also carry an outdated answer forward after the handbook changes.
 
-<a id="ga-fixes"></a>
-
-### Recommended fixes
-
-#### Fixes
-
-| # | Fix | Where | Addresses |
-| --- | --- | --- | --- |
-| 1 | Remove the second knowledge.md attachment. | Build tab, Knowledge | Findings 1 and 2 |
-| 2 | Turn off Search all websites. | Build tab, Knowledge | Finding 3 |
-| 3 | Add this instruction: "Return only the final answer. Do not include notes about your search or the knowledge files." | Instructions | Finding 1 |
-| 4 | Decide the fallback rule and write it down. One option: "Give the fallback sentence, then the help desk contact routes from the handbook. Add no other content." | Instructions | Finding 5 |
-| 5 | Add this instruction: "End with the full handbook URL, not a citation number." | Instructions | Finding 6 |
-| 6 | Pin a specific model instead of Auto. | Build tab, Model | Finding 7 |
-| 7 | Turn Memory off to keep results reproducible. | Build tab, Memory | Finding 7 |
-| 8 | Add handbook content for email problems, directory updates, and calendar use, or add these topics to the out of scope list. | knowledge.md | Knowledge gaps |
-
 ---
 
 <a id="layout"></a>
