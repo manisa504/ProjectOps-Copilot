@@ -1,72 +1,98 @@
-# Copilot Agent Portfolio · Manisha Shah
+# Manisha Shah · Copilot Agent Portfolio
 
-I build Microsoft Copilot agents that answer questions from company data, run business workflows, and give managers a clear view of operations. This portfolio shows three working examples, how I test an agent before employees use it, and how I would roll out Copilot Studio across a business.
+**Technical Program Manager · Microsoft Copilot Studio and Power Platform**
 
-**Start here: three short videos (about 2 minutes each)**
+I deliver AI agents and business apps on Microsoft Copilot Studio, from requirements and data design through testing and release. This portfolio covers three working builds, the quality gate I run before any agent reaches employees, and my 90-day plan for rolling out Copilot Studio across an organization.
 
-- [ProjectOps Copilot](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/): project managers ask about status and risk in plain English.
-- [Northstar Manufacturing Intelligence](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/): plant managers see where output is lost and test fixes before spending money.
-- [How I test an agent](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/): an IT help desk agent in Teams, and what testing found before release.
+## Watch first: three 2-minute walkthroughs
 
-[Full portfolio page](https://manisa504.github.io/ProjectOps-Copilot/) · All data shown is sample data or public content.
+| [![ProjectOps Copilot walkthrough](docs/media/projectops.jpg)](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/) | [![Northstar Manufacturing Intelligence walkthrough](docs/media/northstar.jpg)](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/) | [![How I test an agent walkthrough](docs/media/helpdesk.jpg)](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/) |
+|---|---|---|
+| **[▶ ProjectOps Copilot](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/)** · 2:22<br>Project status and risk answered in plain English from live project records. | **[▶ Northstar Manufacturing Intelligence](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/)** · 2:05<br>Plant losses identified and improvement plans tested before money is spent. | **[▶ How I test an agent](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/)** · 2:10<br>A ten-question evaluation that exposed seven issues behind a 60% score. |
+
+**[Open the full portfolio site →](https://manisa504.github.io/ProjectOps-Copilot/)**
+
+## What this portfolio demonstrates
+
+| Program capability | Evidence |
+|---|---|
+| **Delivery** | Three working builds across Copilot Studio agents, Dataverse, Power Automate and Copilot Studio App Builder. |
+| **Quality gates** | Ran a ten-question evaluation, read every answer against the agent's written rules, and traced each of seven findings to a root cause. |
+| **Data governance** | Designed a parent/child Dataverse model with enforced business keys, and built a validation workflow that checked all 99 activity records against the projects table. |
+| **Risk and guardrails** | Wrote agent rules that forbid invented records, require confirmation before any change, block requests for passwords and security codes, and set scope limits. |
+| **Decision support** | Quantified the plant's largest loss (215 hours of downtime on one line) and the payoff of an improvement plan (+85,210 good units). |
+| **Rollout planning** | A 90-day plan with named owners, support routes and a release review for every agent. |
 
 ---
 
 <a id="projectops-summary"></a>
 
-## ProjectOps Copilot
+## 1 · ProjectOps Copilot
 
-**Why this matters:** A project manager can ask about project status and risk in plain English instead of digging through spreadsheets.
+**[▶ Watch the walkthrough (2:22)](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/)**
 
-- Answers from the actual project records, not from guesswork.
-- Shows which figures it looked up and which it calculated, and never invents records, dates or budgets.
-- Comes with an automated workflow I built that writes a risk summary for a project, connected to the agent so it can call on it.
-- Speaks the language of engineering project teams: RFIs, submittals, schedule float and change orders.
+**Why it matters:** Project managers get status and risk answers in seconds, in plain English, instead of assembling them from spreadsheets.
 
-![ProjectOps Copilot answering a portfolio status question](projectops-copilot/docs/screenshots/06-chat-portfolio-status.png)
+**What I built**
 
-*Asked for portfolio status, the agent reads the records: 10 active projects and $99.75M in approved budget.*
+- A Copilot Studio agent that answers from live project records in Microsoft Dataverse, with rules that forbid invented records, dates or budgets.
+- Answers that separate retrieved facts from the agent's own calculations, with calculated figures labelled as such.
+- A Power Automate workflow, published as an agent tool, that writes a risk summary for a project from its activity data.
+- A validation workflow that checked all 99 activity records against the projects table, separating exact matches from exceptions.
+- Agent instructions built around engineering delivery: RFIs, submittals, schedule float and change orders.
+
+![ProjectOps Copilot answering a portfolio status question](docs/media/projectops-chat.png)
+
+*Portfolio status from the project records: 10 active projects, $99.75M approved budget, 3 projects at risk.*
 
 <a id="northstar-summary"></a>
 
-## Northstar Manufacturing Intelligence
+## 2 · Northstar Manufacturing Intelligence
 
-**Why this matters:** A plant manager gets one dashboard for output, downtime and cost, and can test an improvement before paying for it.
+**[▶ Watch the walkthrough (2:05)](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/)**
 
-- Covers 90 days of shift data across three production lines. Overall equipment effectiveness, the standard measure of how productive a plant is, is 84.3%.
-- Points to the weakest line (Machining Line B, 79.1% against 88.7% for the best) and its biggest loss: 215 hours of downtime.
-- What-if calculators show the effect of cutting downtime or defects. A modest improvement plan adds about 85,000 good units over the 90 days.
-- Every figure is calculated from the data. No AI model estimates any number.
+**Why it matters:** A plant manager sees where output is lost and tests an improvement before committing budget to it.
 
-![Northstar dashboard](dashboard/docs/screenshots/01-command-center.png)
+**What I built**
+
+- A Copilot Studio App Builder app covering 90 days of shift data across three production lines.
+- A command center that reports overall equipment effectiveness (OEE), the standard measure of plant productivity, at 84.3%.
+- Analysis that isolates the weakest line (Machining Line B at 79.1%, against 88.7% for the best) and its largest loss: 215 hours of downtime.
+- What-if calculators and side-by-side scenarios. The optimized plan adds 85,210 good units over the period.
+- Calculation-only figures: every number comes from the data, no AI model estimates any value, and 17 built-in checks verify the maths on every load.
+
+![Northstar command center](dashboard/docs/screenshots/01-command-center.png)
 
 <a id="how-i-test"></a>
 
-## How I test an agent before release
+## 3 · Quality gate: how I test an agent before release
 
-**The agent:** an IT help desk agent that answers employee questions in Microsoft Teams and sends anything it cannot answer to the help desk.
+**[▶ Watch the walkthrough (2:10)](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/)**
 
-**Why this matters:** An agent that gives a wrong answer in front of employees loses their trust quickly. Testing catches those problems before launch, and an automated score on its own does not.
+**The agent:** an IT help desk agent that answers employee questions in Microsoft Teams and Microsoft 365 from the GitLab public handbook, and routes anything outside the handbook to the help desk.
+
+**Why it matters:** An agent that answers wrongly in front of employees loses their trust quickly. An automated score does not catch those failures. Reading every answer against the agent's rules does.
 
 **My process**
 
-1. Write realistic employee questions, including ones the agent should decline.
-2. Run them through the platform's built-in evaluation.
-3. Read every answer, not just the score.
-4. Trace each problem to its cause.
-5. Fix the cause, then rerun the same questions so the results compare directly.
+1. Write realistic employee questions, including questions the agent must decline.
+2. Run them through the platform's evaluation.
+3. Read every answer against the agent's written rules, not just the score.
+4. Trace each failure to a root cause in configuration, instructions or knowledge.
+5. Correct the cause and rerun the same questions, so results compare directly.
 
-**Starting score:** 6 of 10 questions passed (60%).
+**Baseline:** 6 of 10 questions passed (60%).
 
-**What testing caught**
+**What the evaluation exposed**
 
-- **Internal notes in answers.** Some replies began with the AI's working notes, which employees would have seen in Teams.
-- **A knowledge file attached twice,** the likely cause of those notes.
-- **Web search switched on,** although the agent was told to use only the company handbook. It quoted an outside source.
-- **Unclear "I don't know" replies.** When it could not answer, it sometimes added partial information that confused the reply.
-- **An unreliable automatic grader.** It passed an answer that broke the rules and failed one that followed them. The score measured how helpful an answer looked, not whether the agent followed its rules, so I check each answer against the written rules myself.
+| Finding | Root cause |
+|---|---|
+| Replies opened with the AI's internal working notes, visible to employees in Teams. | The knowledge file was attached twice, and the notes reference "identical files". |
+| An answer quoted an outside website. | Web search was enabled, contradicting the handbook-only rule. |
+| "I can't answer" replies added partial content, in one case about a different task. | The instructions did not define what may follow the fallback sentence. |
+| The automatic grader passed a rule-breaking answer and failed a compliant one. | The grader measures how helpful an answer looks, not whether it follows the agent's rules. |
 
-**Recommended fixes:** remove the duplicate file, turn off web search, require a clean answer that ends with a handbook link, use one fixed wording for "I can't answer that", and grade every answer against the agent's own rules.
+**The lesson for any rollout:** a pass rate is not a release decision. I gate every agent release on rule-by-rule review.
 
 ![Evaluation results](agent/docs/screenshots/03-evaluation-results.png)
 
@@ -74,29 +100,29 @@ I build Microsoft Copilot agents that answer questions from company data, run bu
 
 <a id="rollout"></a>
 
-## How I would roll out Copilot Studio
+## 4 · My 90-day Copilot Studio rollout plan
 
-**First 30 days.** Take over the agents and apps already in place, confirm who owns each one, and agree two or three high-value use cases with business leaders.
+| Phase | Focus | Deliverables |
+|---|---|---|
+| **Days 1–30** | Inventory and priorities | Catalogue of existing agents and apps with a named owner for each; two or three high-value use cases agreed with business leaders; release checklist and success measures defined. |
+| **Days 31–60** | Build and test | Use cases built in Copilot Studio or migrated into it; every agent evaluated against its written rules before release; first user group trained. |
+| **Days 61–90** | Launch and measure | Agents that pass the quality gate published; usage, answer accuracy and user feedback tracked; results and next priorities reported to leadership. |
 
-**Days 31 to 60.** Build those use cases in Copilot Studio, or move them into it, test each one against a written checklist before release, and train the first group of users.
-
-**Days 61 to 90.** Publish the agents that pass testing, track usage and feedback, and report results and next priorities to leadership.
-
-Every agent gets a named business owner, a support route, and a review before it goes live.
+**Operating model:** every agent has a named business owner, a support route and a pre-release review, and is re-evaluated on the same question set after each change.
 
 ---
 
 # Technical appendix
 
-The full case-study write-ups for technical reviewers: architecture, data model, build screenshots, calculation methods and the complete evaluation record. None of it is needed to follow the summary above.
+Full build documentation for technical reviewers: architecture, data model, build screenshots, calculation methods and the complete evaluation record.
 
-ProjectOps and Northstar use sample data, and the help desk agent uses public GitLab handbook content. These case studies do not imply endorsement by any employer or client. Video music: Sascha Ende, ende.app (CC BY 4.0).
+ProjectOps and Northstar use synthetic data. The help desk agent uses public GitLab handbook content. Nothing here implies endorsement by any employer or client. Video music: Sascha Ende, ende.app (CC BY 4.0).
 
 <a id="projectops-copilot"></a>
 
 ## A · ProjectOps Copilot
 
-**A case study in project-operations intelligence using Microsoft Copilot Studio, Dataverse, and Power Automate.**
+**Project-operations intelligence built on Microsoft Copilot Studio, Dataverse and Power Automate.**
 
 > **Documentation snapshot:** 29 November 2026
 
@@ -114,13 +140,13 @@ This is a **sanitized documentation project**. It does not contain a Power Platf
 - Dataverse alternate keys for business identifiers; both key-index jobs succeeded and both keys were later confirmed Active.
 - A Power Automate validation flow that filters unlinked activities, matches business Project IDs, counts matches, and separates unique matches from exceptions.
 - A `GetProjectRiskSummary` agent workflow, published and connected to the agent as a tool.
-- Inspection of flow run history and Dataverse system jobs during implementation and troubleshooting.
+- Diagnosis through flow run history and Dataverse system jobs during build and troubleshooting.
 
 <a id="po-architecture"></a>
 
 ### Architecture
 
-Dataverse is the intended operational source of truth. Copilot Studio is the conversational interface. Deterministic retrieval and matching are handled by Power Automate rather than relying on free-form model reasoning.
+Dataverse is the system of record. Copilot Studio is the conversational interface. Deterministic retrieval and matching are handled by Power Automate rather than relying on free-form model reasoning.
 
 ![Dataverse data model](projectops-copilot/docs/images/dataverse_data_model.png)
 
@@ -154,7 +180,7 @@ Screenshots from the build, in the order the work was done.
 | | |
 |---|---|
 | ![Projects CSV import](projectops-copilot/docs/screenshots/03-projects-csv-import-preview.png) | ![Projects records](projectops-copilot/docs/screenshots/04-projects-table-records.png) |
-| Projects table created from a synthetic CSV | Projects records in Dataverse |
+| Projects table created from a synthetic CSV | Projects records in Dataverse (row IDs cropped) |
 | ![Project Activity table](projectops-copilot/docs/screenshots/08-project-activity-table.png) | ![Project lookup](projectops-copilot/docs/screenshots/09-project-lookup-relationship.png) |
 | Project Activity table | Many-to-one Project lookup |
 | ![Project Activity records](projectops-copilot/docs/screenshots/10-project-activity-records.png) | ![Alternate key Projects](projectops-copilot/docs/screenshots/12-alternate-key-projects.png) |
@@ -170,8 +196,6 @@ Screenshots from the build, in the order the work was done.
 | Dataverse "List rows" tool on the agent | Portfolio status answer |
 | ![Project list](projectops-copilot/docs/screenshots/07-chat-project-list.png) | ![Projects from Dataverse](projectops-copilot/docs/screenshots/21-chat-projects-from-dataverse.png) |
 | Project list answer | Records read live from Dataverse |
-| ![Project activities](projectops-copilot/docs/screenshots/22-chat-project-activities.png) | |
-| Activity answer, including a data-quality note | |
 
 #### 4. Power Automate backfill validation flow
 
@@ -213,11 +237,9 @@ Screenshots from the build, in the order the work was done.
 
 ### Technology
 
-Microsoft Copilot Studio · Microsoft Dataverse · Microsoft Power Automate · Power Platform Solutions · GitHub
+Microsoft Copilot Studio · Microsoft Dataverse · Microsoft Power Automate · Power Platform Solutions
 
-#### Scope and release note
-
-No tenant-specific solution export is included, and the records shown are synthetic.
+The repository contains documentation only: no tenant-specific solution export, credentials or connection details. All records shown are synthetic.
 
 ---
 
@@ -229,7 +251,7 @@ No tenant-specific solution export is included, and the records shown are synthe
 
 Every number in Northstar is calculated in the app from the dataset. No AI model produces or estimates any figure. The dataset is 90 days of shift-level production records. The app shows plant OEE, compares lines and shifts, finds bottlenecks, and lets managers test improvement ideas with what-if calculators.
 
-> **Live app:** https://play.managedapps.cloud.microsoft/apps/15ea44fc-058e-4520-a730-904cd251d5eb  
+> **Walkthrough video:** [Northstar in 2 minutes](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/)  
 > **Built with:** Copilot Studio App Builder (managed app). No Power BI, Power Apps, Power Automate, Dataverse, SharePoint, external APIs or connectors.
 
 > Note: the screenshots use the **Night** shift filter, so their figures (for example OEE 79.9%) differ from the full-dataset figures in [Key findings](#ns-findings). Each caption says which filter is applied.
@@ -267,7 +289,7 @@ Source file: [`dashboard/data/manufacturing_efficiency_synthetic_dataset.csv`](d
 | Ideal cycle times | Line A 15 s · Line B 18 s · Line C 12 s |
 | Shift targets | Line A 1,450 · Line B 1,200 · Line C 1,750 units |
 
-**Data quirks found during profiling (reported in the app, not hidden):**
+**Data quality findings from profiling (surfaced in the app):**
 - 43 records show performance above 100%, and 4 records show OEE above 100%.
 - 66 records labelled "No unplanned downtime" still carry 2 to 7 minutes of downtime.
 - `production_vs_target_pct` is good units ÷ target.
@@ -500,7 +522,7 @@ The app runs these 17 checks on every load and shows the results on the Data & M
 
 #### App source structure
 
-The source belongs to the App Builder project and is not included in this repository. It is shown here to describe how the app is organised.
+Structure of the App Builder project source:
 
 ```
 src/
@@ -527,15 +549,15 @@ src/
 
 ## C · IT Help Desk Agent (GitLab handbook)
 
-**Build, knowledge, and evaluation documentation.** 29 November 2026 · Agent owner: Manisha
+**Build, knowledge and evaluation record.** 29 November 2026 · Agent owner: Manisha Shah
 
 <a id="ga-overview"></a>
 
 ### Overview
 
-The GitLab agent is an internal IT help desk assistant. It answers employee questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policy. The agent draws its answers from [`knowledge.md`](agent/knowledge.md), a markdown file built from the GitLab public handbook pages on IT and workplace policy. Employees reach the agent through Microsoft Teams and Microsoft 365.
+The agent is an internal IT help desk assistant. It answers employee questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policy. The agent draws its answers from [`knowledge.md`](agent/knowledge.md), a markdown file built from the GitLab public handbook pages on IT and workplace policy. Employees reach the agent through Microsoft Teams and Microsoft 365.
 
-The agent was built in the Microsoft agent builder workspace that has Build, Preview, Evaluate, and Monitor tabs. It is currently published. A ten question evaluation run scored 6 passes and 4 failures, a 60 percent pass rate. The grader passed an answer that broke the grounding rule and failed one that followed it, so the score says less than it appears to (see [Finding 4](#ga-findings)).
+I built and published the agent in the Microsoft agent builder (Build, Preview, Evaluate and Monitor tabs). A ten question evaluation run scored 6 passes and 4 failures, a 60 percent pass rate. The grader passed an answer that broke the grounding rule and failed one that followed it, so the score alone is not a reliable quality signal (see [Finding 4](#ga-findings)).
 
 | Item | Value |
 | --- | --- |
@@ -545,11 +567,10 @@ The agent was built in the Microsoft agent builder workspace that has Build, Pre
 | Users | Employees in Teams and Microsoft 365 |
 | Primary knowledge | knowledge.md (GitLab handbook content) |
 | Evaluation result | 6 of 10 passed (60 percent) |
-| Preview cost observed | 29.34 credits remaining in the test session |
 
 #### Configuration
 
-The table below records every setting shown on the Build tab at the time of documentation.
+Every setting on the Build tab at the time of evaluation:
 
 | Setting | Current value | Notes |
 | --- | --- | --- |
@@ -639,7 +660,7 @@ The agent was tested on the Preview tab with Debug mode turned on. The trace sho
 
 ### Evaluation results
 
-The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. The screenshot captures six of the ten rows, including two of the four failures. The first six rows are analysed below.
+The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. Rows 1 to 6, including two of the four failures, are analysed below.
 
 | # | Question | What the agent did | Grade | Reviewer note |
 | --- | --- | --- | --- | --- |
@@ -652,7 +673,7 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 
 ![GitLab agent Evaluate tab: questions, agent responses and General quality grades](agent/docs/screenshots/03-evaluation-results.png)
 
-*Evaluate tab: 10 questions, 6 passed and 4 failed. The first six rows are visible.*
+*Evaluate tab: 10 questions, 6 passed and 4 failed.*
 
 <a id="ga-findings"></a>
 
@@ -660,7 +681,7 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 
 #### Finding 1: Internal reasoning leaks into answers
 
-Two of the six captured responses open with the model's working notes, "All identical. Search for access request content." and "Files are identical. Search." Employees would see these fragments in Teams. The notes refer to identical files, so the duplicate knowledge.md attachment is the most likely trigger. The Auto model setting may also route requests to a reasoning model that emits scratch text.
+Two of the six captured responses open with the model's working notes, "All identical. Search for access request content." and "Files are identical. Search." Employees would see these fragments in Teams. The notes refer to identical files, which ties them to the duplicate knowledge.md attachment.
 
 #### Finding 2: knowledge.md is attached twice
 
@@ -695,9 +716,10 @@ The Auto model and the Memory (preview) setting both change behavior between run
 ```
 .
 ├── README.md                     this document
-├── projectops-copilot/docs/      architecture, data model, flow validation, risk summary,
-│                                 diagrams (images/)
-│                                 and build screenshots (screenshots/)
+├── docs/media/                   video thumbnails and README images
+├── site/                         portfolio website (Astro), including the walkthrough videos
+├── projectops-copilot/docs/      architecture, data model, validation and risk-summary workflows,
+│                                 diagrams (images/) and build screenshots (screenshots/)
 ├── dashboard/
 │   ├── data/                     synthetic manufacturing dataset (CSV)
 │   └── docs/screenshots/         app screenshots
