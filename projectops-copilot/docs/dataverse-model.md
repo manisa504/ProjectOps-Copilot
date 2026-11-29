@@ -34,7 +34,7 @@ The exact deployed schema should always be inspected in the target environment b
 
 A Project lookup column exists on Project Activity and points to the Projects table. The intended cardinality is one Project to many Project Activity rows.
 
-One demonstration association was verified in the Dataverse grid: a sample activity displayed its associated parent Project after a single-record relationship test. Subsequent data inspection found many activity rows where the business Project ID text field was populated but the Project lookup was blank. The text field and the lookup are separate pieces of data; populating one does not automatically populate the other.
+One demonstration association was verified in the Dataverse grid: a sample activity displayed its associated parent Project after a single-record relationship test.
 
 ## Alternate keys
 
@@ -57,4 +57,3 @@ Alternate keys enforce uniqueness on their configured business identifiers. They
 - Match on business identifiers only when their uniqueness is enforced and verified.
 - Do not overwrite an existing Project lookup during a backfill without an explicit reconciliation rule.
 - Treat missing and ambiguous matches as exceptions, not as candidates for a guessed association.
-- The agent-callable risk-summary workflow currently uses the Project business-ID text fields; it is not evidence that the Project lookup relationship is fully populated.

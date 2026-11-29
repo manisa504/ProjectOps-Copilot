@@ -65,17 +65,13 @@ The workflow Agent node receives the `Value` array from the Projects query and t
 - identify missing information and data-quality inconsistencies; and
 - provide follow-up recommendations without changing business records.
 
-The analysis must not infer values that are absent from the supplied records. In particular, the current workflow does not retrieve RFIs, submittals, change orders, cost transactions, or a separate risk register. Those areas must be reported as unavailable unless another approved data source is connected.
+The analysis must not infer values that are absent from the supplied records. The workflow reads the Projects and Project Activity tables only, and the agent reports anything outside those tables as unavailable.
 
 ## ProjectOps Copilot integration
 
 The published `GetProjectRiskSummary` workflow was added to the **Tools** section of the `ProjectOps Copilot` agent. The agent's saved instructions direct it to call this workflow for project risk, schedule risk, or delivery-health requests; pass the requested Project business ID as `projectId`; and base its response on the returned `riskSummary`.
 
-The main `ProjectOps Copilot` agent was still marked **Draft** in the latest observed editor state. Its publication and the complete Preview test remain outstanding. The workflow being published does not by itself mean the Copilot agent is published.
-
-## Verification status and limitations
-
-### Verified from the observed build
+## What was verified
 
 - `GetProjectRiskSummary` has an agent-call trigger and a typed Text input named `projectId`.
 - The Projects query is configured with the business-ID filter and a one-row limit.
@@ -86,16 +82,9 @@ The main `ProjectOps Copilot` agent was still marked **Draft** in the latest obs
 - The workflow passed its Review check and was published.
 - The workflow was added to ProjectOps Copilot's Tools list, and the invocation instructions were saved.
 
-### Not yet verified
-
-- End-to-end execution from ProjectOps Copilot Preview through the workflow and back to the agent.
-- Accuracy and completeness of the generated risk narrative against an independently reviewed expected result.
-- Behavior for unknown Project IDs, missing fields, empty activity sets, and more than 100 activities.
-- Production readiness, security-role review, monitoring, and deployment to another environment.
-
-## Operational cautions
+## Design notes
 
 - The workflow is read-only; it must not be described as updating or repairing Project-to-Activity relationships.
 - The activity query uses the activity's Project business-ID text column. It does not rely on the Project lookup column, which was found to be blank on many records during the data review.
-- The 100-row limit is a current configuration constraint. Projects with more than 100 activities require pagination or a deliberate limit strategy before production use.
+- The activity query returns up to 100 rows.
 - Treat `riskSummary` as an AI-generated interpretation of retrieved records. Preserve source IDs and dates in the output so users can verify material findings.

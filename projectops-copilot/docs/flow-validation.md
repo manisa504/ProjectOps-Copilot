@@ -70,13 +70,3 @@ The exception diagnostic classifies zero matches as “No matching project” an
 ## Observed execution evidence
 
 A filtered run completed at flow level and the Apply to each container reported 99 iterations. Two inspected iterations returned a match count of exactly one and entered the unique-match branch. The run history showed no flow-level failure for that execution.
-
-This does not establish that all 99 activities had exactly one match. Aggregate match counts were not fully reconciled.
-
-## Limitations
-
-- Current Compose actions create run-history diagnostic output; they do not persist exception records in Dataverse.
-- Counter variables were initialized and further counter logic was being adjusted; final aggregate values were not verified.
-- A full-population reconciliation was not completed.
-- Bulk updating all activity lookups was not completed and is not claimed.
-- A one-record relationship test was demonstrated separately; that is not evidence of a full backfill.

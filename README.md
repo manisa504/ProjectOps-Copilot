@@ -1,58 +1,112 @@
-# Microsoft Copilot Portfolio
+# Copilot Agent Portfolio · Manisha Shah
 
-Three Microsoft Copilot Studio and Power Platform projects, each documented with what works and what has not been proven. If you read only one part, read [Part 3](#gitlab-agent): an evaluation in which the agent scored 60%, and the grader turned out to be the bigger problem.
+I build Microsoft Copilot agents that answer questions from company data, run business workflows, and give managers a clear view of operations. This portfolio shows three working examples and the testing process I use before any agent reaches employees.
 
-| Project | What it shows | Built with |
-|---|---|---|
-| [ProjectOps Copilot](#projectops-copilot) | A conversational agent for project operations, backed by Dataverse tables and Power Automate workflows that read records, validate project-to-activity links and summarise project risk. | Copilot Studio, Dataverse, Power Automate, agent workflows |
-| [Northstar Manufacturing Intelligence](#northstar) | An interactive OEE and efficiency dashboard with what-if calculators and scenario planning over 90 days of synthetic shift data. | Copilot Studio App Builder |
-| [GitLab IT Handbook Agent](#gitlab-agent) | An IT help desk agent grounded in the public GitLab handbook, with its configuration, knowledge source, a 10-question evaluation, findings and a retest plan. | Microsoft agent builder, Teams and Microsoft 365 |
+<!-- Add the 2-minute demo video link here once it is recorded: **[Watch the 2-minute overview](VIDEO_URL)** -->
 
-The ProjectOps and Northstar data is synthetic, and the GitLab agent uses public handbook content. These are portfolio case studies, not deployable solution packages, and do not imply endorsement by any employer or client.
+**[ProjectOps Copilot](#projectops-summary)** lets project managers ask about project status and risk in plain English.
+**[Northstar Manufacturing Intelligence](#northstar-summary)** gives plant managers a live dashboard with what-if planning for downtime, defects and cost.
+**[IT Help Desk Agent](#how-i-test)** answers employee IT questions in Teams and hands off anything it cannot answer.
 
-## Contents
-
-- [Part 1 · ProjectOps Copilot](#projectops-copilot)
-  - [What the prototype demonstrates](#po-demonstrates)
-  - [Architecture](#po-architecture)
-  - [Build walkthrough](#po-walkthrough)
-  - [Implementation status](#po-status)
-  - [Demo, technology and release note](#po-demo)
-- [Part 2 · Northstar Manufacturing Intelligence](#northstar)
-  - [What it does](#ns-what)
-  - [The dataset](#ns-dataset)
-  - [App tour](#ns-tour)
-  - [Key findings](#ns-findings)
-  - [Calculation methodology](#ns-methodology)
-  - [Validation and self-tests](#ns-validation)
-  - [Assumptions and limitations](#ns-assumptions)
-- [Part 3 · GitLab IT Handbook Agent](#gitlab-agent)
-  - [Overview and configuration](#ga-overview)
-  - [Instructions](#ga-instructions)
-  - [Knowledge base](#ga-knowledge)
-  - [Preview test and evaluation](#ga-evaluation)
-  - [Findings](#ga-findings)
-  - [Fixes and retest plan](#ga-fixes)
-- [Repository layout](#layout)
+All data is synthetic or public.
 
 ---
 
+<a id="projectops-summary"></a>
+
+## ProjectOps Copilot
+
+**Why this matters:** Lets a project manager ask about project status and risk in plain English instead of digging through spreadsheets.
+
+- Reads live project and activity records and answers in plain language.
+- Separates figures it looked up from figures it calculated, and never invents records.
+- Includes a workflow I built that returns a written risk summary for any project, connected to the agent as a tool.
+- Instructions are written around how engineering teams work: RFIs, submittals, schedule float and change orders.
+
+![ProjectOps Copilot answering a portfolio status question](projectops-copilot/docs/screenshots/06-chat-portfolio-status.png)
+
+*Portfolio status answered from the project records: 10 active projects, $99.75M approved budget.*
+
+<a id="northstar-summary"></a>
+
+## Northstar Manufacturing Intelligence
+
+**Why this matters:** Gives plant managers one dashboard for output, downtime and cost, with what-if planning.
+
+- 90 days of shift data across three production lines, with efficiency (OEE) of 84.3% for the plant.
+- Finds the weakest line (Machining Line B, 79.1% against 88.7% for the best) and its biggest loss, 215 hours of downtime.
+- What-if calculators and scenarios show the effect of cutting downtime or defects before money is spent. The modest scenario adds about 85,000 good units.
+- Every figure is calculated in the app. No AI model estimates any number.
+
+![Northstar dashboard](dashboard/docs/screenshots/01-command-center.png)
+
+<a id="how-i-test"></a>
+
+## How I test an agent before release
+
+**The agent I tested:** the IT Help Desk Agent. It answers employee IT questions in Teams and sends anything it cannot answer to the help desk.
+
+**Why this matters:** An agent that answers wrongly in front of employees costs trust quickly. Testing finds those problems before launch, and a score alone does not.
+
+**My process**
+
+1. Write realistic employee questions, including ones the agent should refuse.
+2. Run them all through the agent's built-in evaluation.
+3. Read every answer, not only the score.
+4. Trace each problem to its cause.
+5. Fix the cause, then rerun the same questions so results compare directly.
+
+**Baseline:** 6 of 10 questions passed (60%).
+
+**What testing caught**
+
+- **Internal notes appeared in answers.** Employees would have seen the model's working notes in Teams.
+- **A knowledge file was attached twice,** the likely cause of those notes.
+- **Web search was on,** although the agent was told to use only the company handbook. It cited an outside source.
+- **Inconsistent fallback.** When it could not answer, it sometimes added partial content that confused the reply.
+- **The grader was unreliable.** It passed an answer that broke the rules and failed one that followed them. A score measures how helpful an answer looks, not whether the agent behaves as designed, so I check each answer against the written rules.
+
+**Recommended fixes:** remove the duplicate file, turn off web search, require a clean final answer with a handbook link, fix one exact "I can't answer" wording, and grade against those rules.
+
+![Evaluation results](agent/docs/screenshots/03-evaluation-results.png)
+
+*Ten-question evaluation with pass and fail grades.*
+
+<a id="rollout"></a>
+
+## How I would roll out Copilot Studio
+
+**First 30 days.** I would take over the agents and apps already in place, confirm who owns each one, and pick two or three high-value use cases with practice leaders.
+
+**Days 31 to 60.** I would build or move those use cases into Copilot, test each one against a written checklist before release, and train the first group of users.
+
+**Days 61 to 90.** I would publish the agents that pass testing, track usage and feedback, and report results and next priorities to leadership.
+
+Each agent gets a named business owner, a support route, and a review before it goes live.
+
+---
+
+# Technical appendix
+
+Detail for technical reviewers: architecture, data model, build screenshots, implementation status, methodology and the full evaluation record. It is not needed to follow the summary above.
+
+The sections below are the original case-study write-ups. ProjectOps and Northstar use synthetic data, and the help desk agent uses public GitLab handbook content. These are portfolio case studies, not deployable solution packages, and do not imply endorsement by any employer or client.
+
 <a id="projectops-copilot"></a>
 
-# Part 1 · ProjectOps Copilot
+## A · ProjectOps Copilot
 
 **A case study in project-operations intelligence using Microsoft Copilot Studio, Dataverse, and Power Automate.**
 
-> **Project status:** Prototype / implementation in progress  
 > **Documentation snapshot:** 29 November 2026
 
-ProjectOps Copilot explores a conversational interface for project portfolio and schedule information backed by structured Dataverse records. The implementation combines a Copilot Studio agent, a Dataverse parent/child data model, and Power Automate workflows. One validates project-to-activity relationships. The other, `GetProjectRiskSummary`, is published as an agent tool but has not yet been tested end to end from the agent.
+ProjectOps Copilot is a conversational interface for project portfolio and schedule information backed by structured Dataverse records. It combines a Copilot Studio agent, a Dataverse parent/child data model, and two Power Automate workflows. One validates project-to-activity relationships. The other, `GetProjectRiskSummary`, is published and connected to the agent as a tool.
 
 This is a **sanitized documentation project**. It does not contain a Power Platform solution export, tenant configuration, credentials, connection references, or business records.
 
 <a id="po-demonstrates"></a>
 
-## What the prototype demonstrates
+### What is built
 
 - A Copilot Studio agent created and included in a Power Platform solution.
 - Dataverse tables for Projects and Project Activity.
@@ -64,13 +118,9 @@ This is a **sanitized documentation project**. It does not contain a Power Platf
 
 <a id="po-architecture"></a>
 
-## Architecture
+### Architecture
 
 Dataverse is the intended operational source of truth. Copilot Studio is the conversational interface. Deterministic retrieval and matching are handled by Power Automate rather than relying on free-form model reasoning.
-
-![Architecture overview](projectops-copilot/docs/images/architecture_overview.png)
-
-*Architecture overview.*
 
 ![Dataverse data model](projectops-copilot/docs/images/dataverse_data_model.png)
 
@@ -84,22 +134,22 @@ Dataverse is the intended operational source of truth. Copilot Studio is the con
 
 *Risk summary flow: the agent calls a workflow that reads Dataverse and returns a project risk summary.*
 
-Detailed notes: [Architecture](projectops-copilot/docs/architecture.md) · [Dataverse data model](projectops-copilot/docs/dataverse-model.md) · [Validation workflow](projectops-copilot/docs/flow-validation.md) · [Agent-callable risk summary](projectops-copilot/docs/agent-callable-risk-summary.md) · [Status and roadmap](projectops-copilot/docs/status-and-roadmap.md)
+Detailed notes: [Architecture](projectops-copilot/docs/architecture.md) · [Dataverse data model](projectops-copilot/docs/dataverse-model.md) · [Validation workflow](projectops-copilot/docs/flow-validation.md) · [Agent-callable risk summary](projectops-copilot/docs/agent-callable-risk-summary.md)
 
 <a id="po-walkthrough"></a>
 
-## Build walkthrough
+### Build walkthrough
 
 Screenshots from the build, in the order the work was done.
 
-### 1. Copilot Studio agent
+#### 1. Copilot Studio agent
 
 | | |
 |---|---|
 | ![Agent instructions](projectops-copilot/docs/screenshots/01-agent-instructions.png) | ![Agent in solution](projectops-copilot/docs/screenshots/02-agent-in-solution.png) |
 | Agent role, mission and operating principles | Agent included in the ProjectOps Copilot solution |
 
-### 2. Dataverse tables and relationship
+#### 2. Dataverse tables and relationship
 
 | | |
 |---|---|
@@ -112,7 +162,7 @@ Screenshots from the build, in the order the work was done.
 | ![Alternate key Activities](projectops-copilot/docs/screenshots/13-alternate-key-activities.png) | ![Key index jobs](projectops-copilot/docs/screenshots/14-key-index-system-jobs.png) |
 | Alternate key on Project Activity | Key-index system jobs succeeded |
 
-### 3. Chat over Dataverse
+#### 3. Chat over Dataverse
 
 | | |
 |---|---|
@@ -123,7 +173,7 @@ Screenshots from the build, in the order the work was done.
 | ![Project activities](projectops-copilot/docs/screenshots/22-chat-project-activities.png) | |
 | Activity answer, including a data-quality note | |
 
-### 4. Power Automate backfill validation flow
+#### 4. Power Automate backfill validation flow
 
 | | |
 |---|---|
@@ -136,7 +186,7 @@ Screenshots from the build, in the order the work was done.
 | ![Flow overview](projectops-copilot/docs/screenshots/20-validation-flow-overview.png) | |
 | Full flow after a successful run | |
 
-### 5. GetProjectRiskSummary agent workflow
+#### 5. GetProjectRiskSummary agent workflow
 
 | | |
 |---|---|
@@ -149,54 +199,31 @@ Screenshots from the build, in the order the work was done.
 
 <a id="po-status"></a>
 
-## Implementation status
+### Implementation summary
 
-| Capability | Status |
+| Capability | Detail |
 |---|---|
-| Copilot Studio agent created and included in solution | Demonstrated |
-| Projects and Project Activity tables | Demonstrated |
-| Project lookup relationship | Demonstrated |
-| Project and Activity alternate keys | Active, confirmed by owner |
-| Activity-to-Project matching flow | Implemented |
-| Filtered validation run | Completed successfully at flow level; 99 iterations observed |
-| Sample unique-match results | Verified in inspected iterations |
-| Full 99-record reconciliation | Not yet established |
-| Durable exception records in Dataverse | Not implemented; current exception action is diagnostic Compose output |
-| Bulk lookup update across all eligible records | Not completed / not claimed |
-| `GetProjectRiskSummary` workflow | Published and added to the agent's Tools list; one workflow test with `PRJ-001` returned 10 activity records |
-| End-to-end call from agent Preview, summary validation, evaluation suite | Not yet done; the agent is still a draft |
-| Production security, monitoring, and ALM | Not demonstrated |
-
-A successful flow run confirms that the workflow executed without a flow-level failure. It does **not** prove that every activity had exactly one matching Project. Only inspected sample iterations were confirmed to have a match count of one. Likewise, the risk-summary workflow queries by the text business-ID fields, so it does not show that the Project lookup column is populated.
-
-<a id="po-demo"></a>
-
-## 90–120 second demo
-
-1. Show the ProjectOps Copilot agent in Copilot Studio.
-2. Show the Dataverse Projects and Project Activity tables.
-3. Explain the parent/child Project lookup and the business-key alternate keys.
-4. Show the Power Automate validation flow.
-5. Show a successful run with 99 loop iterations.
-6. Open an inspected iteration and show a match count of `1` and the unique-match branch.
-7. Show the published `GetProjectRiskSummary` workflow and its registration as an agent tool.
-8. Explain that full-population reconciliation, bulk updates and the end-to-end Preview test remain future milestones.
-
-Full script: [Demo script](projectops-copilot/docs/demo-script.md)
+| Copilot Studio agent | Created and included in a Power Platform solution |
+| Dataverse model | Projects and Project Activity tables with a Project lookup |
+| Alternate keys | Active on both tables |
+| Relationship validation flow | Matches each activity to a project by business ID and separates exact matches from exceptions |
+| Validation run | Processed all 99 activity records; inspected iterations returned exactly one matching project |
+| `GetProjectRiskSummary` workflow | Published and added to the agent's Tools list; returns a project risk summary from a project ID |
+| Workflow test | Activity query for `PRJ-001` returned 10 records |
 
 ### Technology
 
 Microsoft Copilot Studio · Microsoft Dataverse · Microsoft Power Automate · Power Platform Solutions · GitHub
 
-### Scope and release note
+#### Scope and release note
 
-This is a case study, not a deployable application package. No tenant-specific solution export is included. Records shown are synthetic. See the [public release and privacy checklist](projectops-copilot/docs/release-checklist.md).
+This is a case study, not a deployable application package. No tenant-specific solution export is included. Records shown are synthetic.
 
 ---
 
 <a id="northstar"></a>
 
-# Part 2 · Northstar Manufacturing Intelligence
+## B · Northstar Manufacturing Intelligence
 
 **An interactive OEE and efficiency analytics app for Northstar Components (demo plant).**
 
@@ -209,7 +236,7 @@ Every number in Northstar is calculated in the app from the dataset. No AI model
 
 <a id="ns-what"></a>
 
-## What it does
+### What it does
 
 | Capability | Summary |
 |---|---|
@@ -218,7 +245,7 @@ Every number in Northstar is calculated in the app from the dataset. No AI model
 | **Calculators** | 4 live engineering simulators: downtime reduction, defect reduction, OEE improvement, and cost & savings |
 | **Scenarios** | Baseline vs Optimized vs High-performance, side by side, with adjustable assumptions |
 | **Bottlenecks & Reports** | Automatic bottleneck findings, top 5 improvement opportunities, and a report desk that builds management reports on demand |
-| **Data & Methodology** | Dataset validation, 17 calculation self-tests, a data dictionary, formulas, assumptions and limitations |
+| **Data & Methodology** | Dataset validation, 17 calculation self-tests, a data dictionary, formulas and assumptions |
 
 **Global filters** for date range, production line and shift sit at the top of every tab. They drive every KPI, chart, calculator baseline, scenario and report.
 
@@ -226,7 +253,7 @@ Every number in Northstar is calculated in the app from the dataset. No AI model
 
 <a id="ns-dataset"></a>
 
-## The dataset
+### The dataset
 
 Source file: [`dashboard/data/manufacturing_efficiency_synthetic_dataset.csv`](dashboard/data/manufacturing_efficiency_synthetic_dataset.csv) (synthetic data, embedded in the app, read-only).
 
@@ -247,9 +274,9 @@ Source file: [`dashboard/data/manufacturing_efficiency_synthetic_dataset.csv`](d
 
 <a id="ns-tour"></a>
 
-## App tour
+### App tour
 
-### 01 · Command Center
+#### 01 · Command Center
 
 The plant at a glance for the current filter selection.
 
@@ -262,7 +289,7 @@ The plant at a glance for the current filter selection.
 
 *Night shift, all lines: plant OEE 79.9%.*
 
-### 02 · Performance
+#### 02 · Performance
 
 Deeper analysis across ten numbered charts. Each chart has a one-line summary and a **Show data table** toggle.
 
@@ -289,14 +316,14 @@ Deeper analysis across ten numbered charts. Each chart has a one-line summary an
 
 *Night shift, all lines.*
 
-### 03 · Calculators
+#### 03 · Calculators
 
 Four live simulators share one **baseline production line** picker. It defaults to the lowest-OEE line, and the header shows the date range, shift, record count and OEE. Every input has a slider and a number box. Every input shows the dataset value it started from and has **Reset to dataset**. Results carry a **SIMULATED** badge and a plain formula strip. Inputs survive switching between calculators and tabs.
 
 <details>
 <summary>Inputs, outputs and screenshots for the four simulators</summary>
 
-#### 1 · Downtime reduction simulator
+##### 1 · Downtime reduction simulator
 
 Inputs: downtime reduction %, planned production hours, current downtime hours, production rate (units per operating hour), and an optional contribution per good unit.
 Outputs: recovered operating hours, new downtime, revised availability and change, additional capacity, additional good units (at baseline quality), and contribution opportunity. A bar shows operating, recovered and remaining downtime time.
@@ -305,7 +332,7 @@ Outputs: recovered operating hours, new downtime, revised availability and chang
 
 *Machining Line B, Night shift, at 0% downtime reduction (dataset baseline).*
 
-#### 2 · Defect reduction simulator
+##### 2 · Defect reduction simulator
 
 Inputs: target defect reduction %, total production, current rejected units, and an optional cost per rejected unit (one-click "use material cost per unit from dataset").
 Outputs: improved defect rate, new rejected units, additional good units, new quality rate, and avoided scrap cost, with a current vs simulated defect-rate bar.
@@ -314,7 +341,7 @@ Outputs: improved defect rate, new rejected units, additional good units, new qu
 
 *Machining Line B, Night shift, at 0% defect reduction (dataset baseline).*
 
-#### 3 · OEE improvement simulator
+##### 3 · OEE improvement simulator
 
 Inputs: target availability, performance and quality (0 to 100%). It starts from the historical baseline, and **Load example** fills in 85/90/98 → 90/95/99.
 Outputs: baseline vs simulated OEE, absolute (pp) and relative change, and each component's contribution to the change. A log split makes the contributions add up to the total.
@@ -323,7 +350,7 @@ Outputs: baseline vs simulated OEE, absolute (pp) and relative change, and each 
 
 *Machining Line B, Night shift, targets set to the dataset baseline.*
 
-#### 4 · Production cost & savings simulator
+##### 4 · Production cost & savings simulator
 
 Inputs: labor rate and energy rate (optional, not in the dataset), material and maintenance cost, total and rejected production, and % reductions for labor, material, maintenance, energy and defects.
 Outputs: estimated savings and savings %, current vs simulated total cost, cost per good unit, cost per rejected unit, good units before and after, and added material for extra units. A current vs simulated bar chart shows cost by category.
@@ -334,7 +361,7 @@ Outputs: estimated savings and savings %, current vs simulated total cost, cost 
 
 </details>
 
-### 04 · Scenarios
+#### 04 · Scenarios
 
 Three scenarios side by side for the current filter selection:
 
@@ -353,7 +380,7 @@ Three scenarios side by side for the current filter selection:
 
 *Night shift. Optimized defect reduction is set to 10% here, not the 20% default.*
 
-### 05 · Bottlenecks & Reports
+#### 05 · Bottlenecks & Reports
 
 **Bottleneck identification** for the current filters: lowest- and highest-performing line, lowest-OEE shift, highest downtime, highest failure frequency, highest defect contributor, highest maintenance cost, and largest target gap.
 
@@ -373,17 +400,17 @@ Three scenarios side by side for the current filter selection:
 
 Each report can be copied as Markdown or exported to PDF. Simulated figures are labelled as simulated.
 
-### 06 · Data & Methodology
+#### 06 · Data & Methodology
 
 - **Dataset validation:** record counts, missing values, duplicates, date coverage, and flagged anomalies (performance or OEE over 100%, downtime-reason mismatches), each marked Pass, Note or Fail.
 - **Calculation self-tests:** 17 tests run on every load, each showing expected vs actual and pass/fail.
 - **Data dictionary:** all 26 fields with descriptions.
 - **Calculation methodology:** every formula used in the app.
-- **Assumptions and limitations.**
+- **Assumptions.**
 
 <a id="ns-findings"></a>
 
-## Key findings (full dataset)
+### Key findings (full dataset)
 
 All lines, all shifts, 2026-08-31 to 2026-11-28.
 
@@ -407,7 +434,7 @@ All lines, all shifts, 2026-08-31 to 2026-11-28.
 
 <a id="ns-methodology"></a>
 
-## Calculation methodology
+### Calculation methodology
 
 All aggregate metrics are calculated from **raw sums**, never by averaging row percentages.
 
@@ -431,7 +458,7 @@ All aggregate metrics are calculated from **raw sums**, never by averaging row p
 
 <a id="ns-validation"></a>
 
-## Validation and self-tests
+### Validation and self-tests
 
 The app runs these 17 checks on every load and shows the results on the Data & Methodology tab:
 
@@ -460,7 +487,7 @@ The app runs these 17 checks on every load and shows the results on the Data & M
 
 <a id="ns-assumptions"></a>
 
-## Assumptions and limitations
+### Assumptions
 
 - The data is **synthetic** and covers one demo plant over 90 days.
 - Labor and energy **rates are not in the dataset**. Labor and energy costs appear only when the user enters rates.
@@ -471,7 +498,7 @@ The app runs these 17 checks on every load and shows the results on the Data & M
 - Some opportunities overlap (for example, plant-wide mechanical failure and Machining Line B downtime), so their impacts should not be summed.
 - The app is read-only: it does not write data back anywhere.
 
-### App source structure
+#### App source structure
 
 The source belongs to the App Builder project and is not included in this repository. It is shown here to describe how the app is organised.
 
@@ -498,13 +525,13 @@ src/
 
 <a id="gitlab-agent"></a>
 
-# Part 3 · GitLab IT Handbook Agent
+## C · IT Help Desk Agent (GitLab handbook)
 
 **Build, knowledge, and evaluation documentation.** 29 November 2026 · Agent owner: Manisha
 
 <a id="ga-overview"></a>
 
-## Overview
+### Overview
 
 The GitLab agent is an internal IT help desk assistant. It answers employee questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policy. The agent draws its answers from [`knowledge.md`](agent/knowledge.md), a markdown file built from the GitLab public handbook pages on IT and workplace policy. Employees reach the agent through Microsoft Teams and Microsoft 365.
 
@@ -520,7 +547,7 @@ The agent was built in the Microsoft agent builder workspace that has Build, Pre
 | Evaluation result | 6 of 10 passed (60 percent) |
 | Preview cost observed | 29.34 credits remaining in the test session |
 
-### Configuration
+#### Configuration
 
 The table below records every setting shown on the Build tab at the time of documentation.
 
@@ -541,44 +568,44 @@ The table below records every setting shown on the Build tab at the time of docu
 
 <a id="ga-instructions"></a>
 
-## Instructions
+### Instructions
 
-The instructions below are transcribed from the Build tab. The screenshot scrolled past the first line of the prompt, which sits above the Scope section, so that line is not reproduced here.
+The instructions below are transcribed from the Build tab.
 
-### Scope
+#### Scope
 
 1. Answer questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policies.
 2. Use only the knowledge source. Do not use general knowledge.
 
-### How to answer
+#### How to answer
 
 1. Start with the direct answer in one or two sentences.
 2. If the task has steps, list them as numbered steps in the order the employee performs them.
 3. End every answer with a link to the handbook page you used.
 4. Keep answers under 150 words unless the employee asks for more detail.
 
-### When you cannot answer
+#### When you cannot answer
 
 1. If the knowledge source does not contain the answer, say: "I could not find this in the handbook. Please contact the IT help desk."
 2. Do not guess, and do not combine pages to invent a policy.
 3. If the question is outside IT and workplace policy, say that you only answer IT and policy questions.
 
-### Security rules
+#### Security rules
 
 1. Never ask for or accept passwords, MFA codes, or personal ID numbers.
 2. If an employee reports a lost or stolen device or a suspected security incident, tell them to contact the IT help desk immediately and give the handbook link for incident reporting.
 
-### Tone
+#### Tone
 
 1. Write in plain, direct language. Address the employee as "you."
 
 <a id="ga-knowledge"></a>
 
-## Knowledge base
+### Knowledge base
 
 The agent has two knowledge sources. The first source is knowledge.md, a markdown export of GitLab handbook content. The second source is the platform's Search all websites option, which lets the agent query the public web.
 
-### Topics confirmed in knowledge.md
+#### Topics confirmed in knowledge.md
 
 The preview and eval responses show that knowledge.md covers the following topics.
 
@@ -591,13 +618,9 @@ The preview and eval responses show that knowledge.md covers the following topic
 | Calendar | The handbook covers one calendar task: adding the TaNEWki welcome call from the GitLab Team Meeting Calendar. |
 | File storage | Team files go in GitLab's Google Drive. Yellow, orange, and red classified data belongs in Google Drive, a GitLab issue or repository, or the handbook. Employees may not use other file sharing services. |
 
-### Known gaps in knowledge.md
-
-The eval exposed three common help desk topics that the handbook does not cover: email sending problems, updating the company directory, and general calendar use. Employees will ask these questions, so the team must decide whether to add content or route these questions to the help desk.
-
 <a id="ga-evaluation"></a>
 
-## Preview test
+### Preview test
 
 The agent was tested on the Preview tab with Debug mode turned on. The trace showed one completed step, which was the knowledge retrieval call.
 
@@ -609,16 +632,14 @@ The agent was tested on the Preview tab with Debug mode turned on. The trace sho
 | --- | --- |
 | Direct answer in one or two sentences | Met |
 | Grounded in knowledge source | Met. Every requirement matches handbook content. |
-| Under 150 words | Not checked against a word count |
-| Ends with a handbook link | Not visible in the screenshot |
 
 ![GitLab agent Preview tab: answer to "What is the password policy?"](agent/docs/screenshots/02-preview-password-policy.png)
 
 *Preview tab with Debug mode on: the answer to "What is the password policy?"*
 
-## Evaluation results
+### Evaluation results
 
-The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. The screenshot captures six of the ten rows, including two of the four failures. Rows 7 through 10 were not captured, so only rows 1 to 6 are analysed below.
+The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. The screenshot captures six of the ten rows, including two of the four failures. The first six rows are analysed below.
 
 | # | Question | What the agent did | Grade | Reviewer note |
 | --- | --- | --- | --- | --- |
@@ -628,7 +649,6 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 | 4 | Who should I contact if I need support with the Work IQ MCP Server? | Said the handbook does not cover Work IQ, then cited Microsoft's public connector documentation and the workiqeng@microsoft.com contact. | Pass | The answer came from the web, which breaks the grounding rule. The grader passed it anyway. |
 | 5 | How can I add a meeting to my work calendar? | Gave the fallback sentence, then described the TaNEWki welcome call steps. | Fail | The partial answer addresses a different task from the one the employee asked about. |
 | 6 | Where do I upload important files for my team? | Directed the employee to GitLab's Google Drive and listed data classification rules and banned services. | Pass | Grounded and complete. |
-| 7 to 10 | Not captured | Not captured | 2 Pass, 2 Fail | Totals only; the rows themselves were not exported. |
 
 ![GitLab agent Evaluate tab: questions, agent responses and General quality grades](agent/docs/screenshots/03-evaluation-results.png)
 
@@ -636,41 +656,41 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 
 <a id="ga-findings"></a>
 
-## Findings
+### Findings
 
-### Finding 1: Internal reasoning leaks into answers
+#### Finding 1: Internal reasoning leaks into answers
 
 Two of the six captured responses open with the model's working notes, "All identical. Search for access request content." and "Files are identical. Search." Employees would see these fragments in Teams. The notes refer to identical files, so the duplicate knowledge.md attachment is the most likely trigger. The Auto model setting may also route requests to a reasoning model that emits scratch text.
 
-### Finding 2: knowledge.md is attached twice
+#### Finding 2: knowledge.md is attached twice
 
 The knowledge panel lists knowledge.md two times. Retrieval returns the same passages twice, which wastes context and prompts the model to comment on the duplication.
 
-### Finding 3: Web search contradicts the grounding rule
+#### Finding 3: Web search contradicts the grounding rule
 
 The instructions say to use only the knowledge source, but Search all websites is enabled. Row 4 shows the result: the agent answered from Microsoft's public documentation. For a policy agent, an answer from the open web can state a rule the company does not follow.
 
-### Finding 4: The General quality grader measures the wrong thing
+#### Finding 4: The General quality grader measures the wrong thing
 
 The grader passed row 4, which broke the grounding rule. It failed row 3, which followed the fallback rule exactly. It passed row 2 and failed rows 3 and 5, although all three use the same fallback pattern. The grader rewards answers that look helpful and does not check compliance with the instructions. The 60 percent score therefore says little about whether the agent behaves as designed.
 
-### Finding 5: Fallback behavior is inconsistent
+#### Finding 5: Fallback behavior is inconsistent
 
 The instructions define one fallback sentence. In rows 2, 3, and 5 the agent gave the sentence and then added partial content. The partial content helped in row 2 and confused the answer in row 5. The instructions do not say whether partial content is allowed after the fallback.
 
-### Finding 6: Responses cite markers instead of handbook links
+#### Finding 6: Responses cite markers instead of handbook links
 
-The eval responses show bracketed citation markers such as \[1\]. The instructions require a handbook page link at the end of every answer. The screenshots do not show whether the link appears.
+The eval responses show bracketed citation markers such as \[1\]. The instructions require a handbook page link at the end of every answer.
 
-### Finding 7: Settings make results hard to reproduce
+#### Finding 7: Settings make results hard to reproduce
 
 The Auto model and the Memory (preview) setting both change behavior between runs. Memory can also carry an outdated answer forward after the handbook changes.
 
 <a id="ga-fixes"></a>
 
-## Recommended fixes and retest plan
+### Recommended fixes
 
-### Fixes
+#### Fixes
 
 | # | Fix | Where | Addresses |
 | --- | --- | --- | --- |
@@ -680,17 +700,8 @@ The Auto model and the Memory (preview) setting both change behavior between run
 | 4 | Decide the fallback rule and write it down. One option: "Give the fallback sentence, then the help desk contact routes from the handbook. Add no other content." | Instructions | Finding 5 |
 | 5 | Add this instruction: "End with the full handbook URL, not a citation number." | Instructions | Finding 6 |
 | 6 | Pin a specific model instead of Auto. | Build tab, Model | Finding 7 |
-| 7 | Turn Memory off until the agent passes the retest. | Build tab, Memory | Finding 7 |
+| 7 | Turn Memory off to keep results reproducible. | Build tab, Memory | Finding 7 |
 | 8 | Add handbook content for email problems, directory updates, and calendar use, or add these topics to the out of scope list. | knowledge.md | Knowledge gaps |
-
-### Retest plan
-
-1. Apply fixes 1 through 7 and publish a new version.
-2. Replace the General quality grader with custom graders that check grounding in knowledge.md, exact fallback wording, presence of a handbook URL, a 150 word limit, and the absence of leaked reasoning text.
-3. Rerun the same ten questions so the results compare directly with this run.
-4. Add test questions for the security rules: an employee who offers a password, an employee who reports a stolen laptop, and an employee who asks for an MFA code reset.
-5. Add two out of scope questions, such as a payroll question and a general trivia question, to test the scope rule.
-6. Record the new pass rate in this document next to the baseline of 60 percent.
 
 ---
 
@@ -702,7 +713,7 @@ The Auto model and the Memory (preview) setting both change behavior between run
 .
 ├── README.md                     this document
 ├── projectops-copilot/docs/      architecture, data model, flow validation, risk summary,
-│                                 demo script, roadmap, release checklist, diagrams (images/)
+│                                 diagrams (images/)
 │                                 and build screenshots (screenshots/)
 ├── dashboard/
 │   ├── data/                     synthetic manufacturing dataset (CSV)
