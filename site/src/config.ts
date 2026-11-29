@@ -2,7 +2,6 @@
 export const site = {
   name: 'Manisha Shah',
   role: 'Copilot Agent Owner',
-  company: 'SSOE',
   email: '',
   linkedin: '',
 };
