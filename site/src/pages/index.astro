@@ -1,0 +1,209 @@
+---
+import '../styles/global.css';
+import { site } from '../config';
+const icons = {
+  data: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>',
+  flow: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/>',
+  teams: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+};
+const caps = [
+  ['data','Answers from real company data','The agent reads live records from the business system and answers in plain language. It says which numbers it calculated and which it looked up.','ProjectOps Copilot'],
+  ['flow','Runs workflows, not just chat','The agent hands a task to an automated workflow, such as pulling a project and its activities, and gets a finished summary back.','ProjectOps Copilot'],
+  ['teams','Lives where people already work','Published to Microsoft Teams and Microsoft 365, so employees ask questions in the tools they already open every day.','IT Help Desk Agent'],
+  ['shield','Stays inside clear rules','Written instructions limit what the agent may answer, forbid inventing facts, and send sensitive cases to a person.','Both agents'],
+  ['test','Can be tested and measured','Built-in evaluation scores the agent on a fixed question set, so quality is a number I can track instead of an impression.','IT Help Desk Agent'],
+  ['chart','Turns data into decisions','Copilot Studio can also build full analytics apps with filters, charts and what-if calculators, without a separate BI tool.','Northstar Dashboard'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{site.name} · {site.role}</title>
+  <meta name="description" content="Three Microsoft Copilot Studio projects: an agent on live project data, a tested IT help desk agent, and a manufacturing analytics app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="brand">{site.name} <span>· {site.role}</span></a>
+  <div class="links"><a href="#capabilities">Capabilities</a><a href="#work">Work</a><a href="#practice">How I work</a><a href="#contact" class="cta-s">Get in touch</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" id="herobg" style="background-image:url(./img/hero-bg.jpg)"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">{site.role} · Microsoft Copilot Studio</div>
+      <h1 class="rv d1">I build AI agents that people at work can <em>trust</em>.</h1>
+      <p class="lead rv d2">Three projects built with Microsoft Copilot Studio and the Power Platform: an agent that answers questions from live project data, a help desk agent I tested and critiqued, and an analytics app that finds where a plant loses output.</p>
+      <div class="btns rv d3"><a class="btn p" href="#work">See the work</a><a class="btn g" href="#practice">How I run an agent</a></div>
+      <div class="stats rv d3">
+        <div><b>2</b><span>Copilot agents built</span></div>
+        <div><b>10</b><span>question test of an agent</span></div>
+        <div><b>810</b><span>shift records analysed</span></div>
+        <div><b>17</b><span>automatic accuracy checks</span></div>
+      </div>
+    </div>
+    <figure class="rv d2">
+      <div class="frame tilt"><div class="bar"><i></i><i></i><i></i><small>ProjectOps Copilot</small></div>
+        <img src="./img/po-chat.png" alt="ProjectOps Copilot answering a portfolio status question with a table of projects" /></div>
+      <figcaption>Ask in plain English. The agent reads the project records and answers.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="caps" id="capabilities"><div class="wrap">
+  <div class="eyebrow rv">What Copilot Studio can do</div>
+  <h2 class="rv d1">Six things it does well, each shown in a real build.</h2>
+  <div class="grid3">
+    {caps.map(([ic,t,p,s],i)=>(
+      <div class={`card rv d${(i%3)+1}`}>
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[ic]}></svg></div>
+        <h3>{t}</h3><p>{p}</p><div class="seen">Seen in <b>{s}</b></div>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<div id="work"></div>
+
+<!-- 1 PROJECTOPS -->
+<section class="case"><div class="wrap">
+  <div class="case-head"><div class="num rv">01</div><div>
+    <div class="eyebrow rv">ProjectOps Copilot</div>
+    <h2 class="rv d1" style="max-width:20ch">Ask about any project. Get the facts, not a guess.</h2>
+    <p class="lead rv d2">Project managers spend hours collecting status from spreadsheets. I built an agent that reads the project records directly and answers in seconds, using the wording of an engineering project team.</p>
+    <div class="tags rv d2"><span>Copilot Studio</span><span>Dataverse</span><span>Power Automate</span></div>
+  </div></div>
+
+  <div class="flow">
+    <div class="step rv"><small>1 · Ask</small><h4>A manager asks a question</h4><p>“What is the status of the portfolio?” or “What is the risk on PRJ-001?”</p></div>
+    <div class="step rv d1"><small>2 · Look up</small><h4>The agent reads the records</h4><p>Projects and their activities sit in Dataverse, linked as parent and child.</p></div>
+    <div class="step rv d2"><small>3 · Summarise</small><h4>A workflow returns the answer</h4><p>A workflow I built pulls one project and its activities and returns a risk summary.</p></div>
+  </div>
+
+  <div class="split">
+    <div class="copy rv"><h3>It reports what is in the records, and says so when it calculates.</h3>
+      <p>In this answer the agent reports 10 active projects with $99.75M in approved budget, then marks the weighted completion figure as its own calculation.</p>
+      <ul><li><b>Live data.</b> The table comes from Dataverse, not from the model’s memory.</li><li><b>Clear sourcing.</b> Stored facts and calculated figures are labelled differently.</li><li><b>Synthetic data.</b> All project records are sample data.</li></ul></div>
+    <figure class="rv d1"><div class="frame"><div class="bar"><i></i><i></i><i></i><small>Portfolio status</small></div><img src="./img/po-chat.png" alt="Agent answer with project table" /></div></figure>
+  </div>
+
+  <div class="split r">
+    <div class="copy rv"><h3>Rules written into the agent.</h3>
+      <p>The instructions define the agent’s role, what it may do, and what it must refuse. They are written for engineering delivery: RFIs, submittals, schedule float and change orders.</p>
+      <ul><li><b>Never invents</b> records, dates, owners or financial values.</li><li><b>Asks first</b> before creating or changing anything.</li><li><b>Stays in scope.</b> It will not approve designs or certify compliance.</li></ul></div>
+    <figure class="rv d1"><div class="frame dark"><div class="bar"><i></i><i></i><i></i><small>Agent instructions and tools</small></div><img src="./img/po-tools.png" alt="Copilot Studio build screen showing instructions and the GetProjectRiskSummary tool" /></div></figure>
+  </div>
+
+  <div class="split">
+    <div class="copy rv"><h3>Data quality checked by an automated workflow.</h3>
+      <p>To link each activity to the right project, I built a workflow that checks every record and sorts exact matches from exceptions. It processed all 99 activity records in one run.</p></div>
+    <figure class="rv d1" style="max-width:360px;margin-inline:auto"><div class="frame"><div class="bar"><i></i><i></i><i></i><small>Power Automate</small></div><img src="./img/po-flow.png" alt="Power Automate flow after a successful run" /></div></figure>
+  </div>
+</div></section>
+
+<!-- 2 GITLAB -->
+<section class="case"><div class="wrap">
+  <div class="case-head"><div class="num rv">02</div><div>
+    <div class="eyebrow rv">IT Help Desk Agent</div>
+    <h2 class="rv d1" style="max-width:20ch">Built it. Then tested it like a skeptic.</h2>
+    <p class="lead rv d2">An internal help desk agent answers employee questions about laptops, passwords, access and expenses from the public GitLab handbook. It runs in Microsoft Teams and Microsoft 365.</p>
+    <div class="tags rv d2"><span>Microsoft agent builder</span><span>Teams</span><span>Microsoft 365</span><span>Evaluation</span></div>
+  </div></div>
+
+  <div class="duo">
+    <figure class="rv"><div class="frame"><div class="bar"><i></i><i></i><i></i><small>Agent configuration</small></div><img src="./img/ga-build.png" alt="Agent builder showing instructions, channels, tools and knowledge" /></div>
+      <figcaption>Instructions, channels, tools and knowledge in one place.</figcaption></figure>
+    <figure class="rv d1"><div class="frame"><div class="bar"><i></i><i></i><i></i><small>Evaluation, 10 questions</small></div><img src="./img/ga-eval.png" alt="Evaluation results with pass and fail grades" /></div>
+      <figcaption>A ten-question evaluation: 6 passed and 4 failed.</figcaption></figure>
+  </div>
+
+  <div class="callout rv">
+    <div class="big">60%</div>
+    <p>The score looked fine until I read the answers. <span>The grader passed an answer that broke the agent’s own rule against using the web, and failed one that followed its rules exactly. It measured how helpful an answer looked, not whether the agent behaved as designed.</span></p>
+  </div>
+
+  <div class="finds">
+    <div class="find rv"><i>1</i><div><h4>Internal notes leaked into answers</h4><p>Some replies began with the model’s working notes. Employees would see them in Teams.</p></div></div>
+    <div class="find rv d1"><i>2</i><div><h4>A knowledge file was attached twice</h4><p>The duplicate is the most likely cause of the leaked notes and wastes retrieval.</p></div></div>
+    <div class="find rv"><i>3</i><div><h4>Web search contradicted the rules</h4><p>The agent was told to use only the handbook, but web search was on. It cited an outside source.</p></div></div>
+    <div class="find rv d1"><i>4</i><div><h4>Fallback behaviour was inconsistent</h4><p>When it could not answer, it sometimes added partial content that confused the reply.</p></div></div>
+  </div>
+  <div class="fixes rv"><h4>What I would change</h4><ul>
+    <li>Remove the duplicate knowledge file</li><li>Turn off web search for this agent</li>
+    <li>Add a rule: return only the final answer</li><li>Fix one exact wording for “I can’t answer”</li>
+    <li>Require a full handbook link on every answer</li><li>Replace the general grader with checks for grounding, wording and links</li>
+  </ul></div>
+</div></section>
+
+<!-- 3 NORTHSTAR -->
+<section class="case"><div class="wrap">
+  <div class="case-head"><div class="num rv">03</div><div>
+    <div class="eyebrow rv">Northstar Manufacturing Intelligence</div>
+    <h2 class="rv d1" style="max-width:20ch">From 810 shift records to a decision.</h2>
+    <p class="lead rv d2">A plant manager can see where output is lost, then test an improvement before spending money. Every figure is calculated in the app from the data. No AI model estimates any number.</p>
+    <div class="tags rv d2"><span>Copilot Studio App Builder</span><span>Analytics</span><span>What-if modelling</span></div>
+  </div></div>
+
+  <figure class="rv"><div class="frame dark"><div class="bar"><i></i><i></i><i></i><small>Command Center</small></div><img src="./img/ns-command.png" alt="Northstar dashboard command center with KPIs and weekly output chart" /></div></figure>
+
+  <div class="metrics">
+    <div class="rv"><b>84.3%</b><span>Plant efficiency (OEE) across 3 lines and 90 days</span></div>
+    <div class="rv d1"><b>79.1%</b><span>Machining Line B, the weakest line, against 88.7% for Packaging Line C</span></div>
+    <div class="rv d2"><b>215 h</b><span>Downtime on Machining Line B, the largest single loss</span></div>
+    <div class="rv d3"><b>+85,210</b><span>Good units a scenario with modest improvements would add</span></div>
+  </div>
+
+  <div class="split">
+    <div class="copy rv"><h3>Try an improvement before you fund it.</h3>
+      <p>Four calculators and a three-way scenario view let a manager change downtime, defects and production rate, then see the effect on output and cost.</p>
+      <ul><li><b>Six tabs:</b> overview, performance, calculators, scenarios, bottlenecks and methodology.</li><li><b>Self-checking:</b> 17 built-in tests verify the maths on every load.</li><li><b>Honest about data:</b> anomalies found in the data are reported in the app.</li></ul></div>
+    <figure class="rv d1"><div class="frame dark"><div class="bar"><i></i><i></i><i></i><small>Scenarios</small></div><img src="./img/ns-scenarios.png" alt="Baseline, optimized and high-performance scenarios side by side" /></div></figure>
+  </div>
+</div></section>
+
+<!-- PRACTICE -->
+<section class="practice" id="practice"><div class="wrap">
+  <div class="eyebrow rv">How I run an agent</div>
+  <h2 class="rv d1" style="max-width:22ch">An agent is a product. It needs an owner.</h2>
+  <p class="lead rv d2">These projects follow the same four habits.</p>
+  <div class="four">
+    <div class="pillar rv"><small>01</small><h3>Ground it</h3><p>Answers come from approved sources. When the source has no answer, the agent says so instead of guessing.</p></div>
+    <div class="pillar rv d1"><small>02</small><h3>Limit it</h3><p>Clear scope, no passwords or personal IDs, and a person in the loop before anything changes.</p></div>
+    <div class="pillar rv d2"><small>03</small><h3>Test it</h3><p>A fixed question set, graded against the agent’s own rules, so results can be compared run to run.</p></div>
+    <div class="pillar rv d3"><small>04</small><h3>Improve it</h3><p>Read real answers, trace each problem to its cause, fix the instructions or knowledge, and run the test again.</p></div>
+  </div>
+</div></section>
+
+<section class="end" id="contact"><div class="hero-bg end-bg" style="background-image:url(./img/hero-bg.jpg)"></div><div class="wrap">
+  <div class="eyebrow rv" style="justify-content:center">Let’s talk</div>
+  <h2 class="rv d1">Ready to own your Copilot agents.</h2>
+  <p class="lead rv d2">I would like to bring this approach to {site.company}: agents built on real data, tested before they reach employees, and improved after.</p>
+  <div class="btns rv d3">
+    {site.email && <a class="btn p" href={`mailto:${site.email}`}>Email {site.name.split(' ')[0]}</a>}
+    {site.linkedin && <a class="btn g" href={site.linkedin}>LinkedIn</a>}
+    {!site.email && !site.linkedin && <a class="btn p" href="#top">Back to top</a>}
+  </div>
+</div></section>
+<footer><div class="wrap"><span>{site.name} · {site.role}</span><span>Project and manufacturing data is synthetic. The help desk agent uses public GitLab handbook content.</span></div></footer>
+
+<div id="lb"><img alt="" /></div>
+<script is:inline>
+  const nav=document.getElementById('nav');
+  const on=()=>nav.classList.toggle('on',scrollY>30);on();addEventListener('scroll',on,{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('.frame img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('on')}));
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>

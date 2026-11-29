@@ -1,6 +1,6 @@
 # Microsoft Copilot Portfolio
 
-Three projects built with Microsoft Copilot Studio and the Power Platform: a project-operations agent backed by Dataverse and Power Automate, a manufacturing analytics app, and an IT help desk agent with a full evaluation write-up.
+Three Microsoft Copilot Studio and Power Platform projects, each documented with what works and what has not been proven. If you read only one part, read [Part 3](#gitlab-agent): an evaluation in which the agent scored 60%, and the grader turned out to be the bigger problem.
 
 | Project | What it shows | Built with |
 |---|---|---|
@@ -8,7 +8,7 @@ Three projects built with Microsoft Copilot Studio and the Power Platform: a pro
 | [Northstar Manufacturing Intelligence](#northstar) | An interactive OEE and efficiency dashboard with what-if calculators and scenario planning over 90 days of synthetic shift data. | Copilot Studio App Builder |
 | [GitLab IT Handbook Agent](#gitlab-agent) | An IT help desk agent grounded in the public GitLab handbook, with its configuration, knowledge source, a 10-question evaluation, findings and a retest plan. | Microsoft agent builder, Teams and Microsoft 365 |
 
-All project and manufacturing data is synthetic. These are portfolio case studies, not deployable solution packages, and do not imply endorsement by any employer or client.
+The ProjectOps and Northstar data is synthetic, and the GitLab agent uses public handbook content. These are portfolio case studies, not deployable solution packages, and do not imply endorsement by any employer or client.
 
 ## Contents
 
@@ -44,9 +44,9 @@ All project and manufacturing data is synthetic. These are portfolio case studie
 **A case study in project-operations intelligence using Microsoft Copilot Studio, Dataverse, and Power Automate.**
 
 > **Project status:** Prototype / implementation in progress  
-> **Documentation snapshot:** 27 November 2026
+> **Documentation snapshot:** 29 November 2026
 
-ProjectOps Copilot explores a conversational interface for project portfolio and schedule information backed by structured Dataverse records. The implementation combines a Copilot Studio agent, a Dataverse parent/child data model, and Power Automate workflows for reading records and validating project-to-activity relationships.
+ProjectOps Copilot explores a conversational interface for project portfolio and schedule information backed by structured Dataverse records. The implementation combines a Copilot Studio agent, a Dataverse parent/child data model, and Power Automate workflows. One validates project-to-activity relationships. The other, `GetProjectRiskSummary`, is published as an agent tool but has not yet been tested end to end from the agent.
 
 This is a **sanitized documentation project**. It does not contain a Power Platform solution export, tenant configuration, credentials, connection references, or business records.
 
@@ -84,7 +84,7 @@ Dataverse is the intended operational source of truth. Copilot Studio is the con
 
 *Risk summary flow: the agent calls a workflow that reads Dataverse and returns a project risk summary.*
 
-Detailed notes: [Architecture](projectops-copilot/docs/architecture.md) · [Dataverse data model](projectops-copilot/docs/dataverse-model.md) · [Validation workflow](projectops-copilot/docs/flow-validation.md) · [Status and roadmap](projectops-copilot/docs/status-and-roadmap.md)
+Detailed notes: [Architecture](projectops-copilot/docs/architecture.md) · [Dataverse data model](projectops-copilot/docs/dataverse-model.md) · [Validation workflow](projectops-copilot/docs/flow-validation.md) · [Agent-callable risk summary](projectops-copilot/docs/agent-callable-risk-summary.md) · [Status and roadmap](projectops-copilot/docs/status-and-roadmap.md)
 
 <a id="po-walkthrough"></a>
 
@@ -163,14 +163,15 @@ Screenshots from the build, in the order the work was done.
 | Full 99-record reconciliation | Not yet established |
 | Durable exception records in Dataverse | Not implemented; current exception action is diagnostic Compose output |
 | Bulk lookup update across all eligible records | Not completed / not claimed |
-| Agent-callable reporting tools and evaluation suite | Planned / not fully demonstrated |
+| `GetProjectRiskSummary` workflow | Published and added to the agent's Tools list; one workflow test with `PRJ-001` returned 10 activity records |
+| End-to-end call from agent Preview, summary validation, evaluation suite | Not yet done; the agent is still a draft |
 | Production security, monitoring, and ALM | Not demonstrated |
 
-A successful flow run confirms that the workflow executed without a flow-level failure. It does **not** prove that every activity had exactly one matching Project. Only inspected sample iterations were confirmed to have a match count of one.
+A successful flow run confirms that the workflow executed without a flow-level failure. It does **not** prove that every activity had exactly one matching Project. Only inspected sample iterations were confirmed to have a match count of one. Likewise, the risk-summary workflow queries by the text business-ID fields, so it does not show that the Project lookup column is populated.
 
 <a id="po-demo"></a>
 
-## 60–90 second demo
+## 90–120 second demo
 
 1. Show the ProjectOps Copilot agent in Copilot Studio.
 2. Show the Dataverse Projects and Project Activity tables.
@@ -178,7 +179,8 @@ A successful flow run confirms that the workflow executed without a flow-level f
 4. Show the Power Automate validation flow.
 5. Show a successful run with 99 loop iterations.
 6. Open an inspected iteration and show a match count of `1` and the unique-match branch.
-7. Explain that full-population reconciliation and bulk updates remain future milestones.
+7. Show the published `GetProjectRiskSummary` workflow and its registration as an agent tool.
+8. Explain that full-population reconciliation, bulk updates and the end-to-end Preview test remain future milestones.
 
 Full script: [Demo script](projectops-copilot/docs/demo-script.md)
 
@@ -198,7 +200,7 @@ This is a case study, not a deployable application package. No tenant-specific s
 
 **An interactive OEE and efficiency analytics app for Northstar Components (demo plant).**
 
-Northstar Manufacturing Intelligence turns 90 days of shift-level production records into a live operations cockpit. It shows plant OEE, compares lines and shifts, finds bottlenecks, and lets managers test improvement ideas with what-if calculators. Every number is calculated in the app from the dataset. No AI model produces or estimates any figure.
+Every number in Northstar is calculated in the app from the dataset. No AI model produces or estimates any figure. The dataset is 90 days of shift-level production records. The app shows plant OEE, compares lines and shifts, finds bottlenecks, and lets managers test improvement ideas with what-if calculators.
 
 > **Live app:** https://play.managedapps.cloud.microsoft/apps/15ea44fc-058e-4520-a730-904cd251d5eb  
 > **Built with:** Copilot Studio App Builder (managed app). No Power BI, Power Apps, Power Automate, Dataverse, SharePoint, external APIs or connectors.
@@ -291,6 +293,9 @@ Deeper analysis across ten numbered charts. Each chart has a one-line summary an
 
 Four live simulators share one **baseline production line** picker. It defaults to the lowest-OEE line, and the header shows the date range, shift, record count and OEE. Every input has a slider and a number box. Every input shows the dataset value it started from and has **Reset to dataset**. Results carry a **SIMULATED** badge and a plain formula strip. Inputs survive switching between calculators and tabs.
 
+<details>
+<summary>Inputs, outputs and screenshots for the four simulators</summary>
+
 #### 1 · Downtime reduction simulator
 
 Inputs: downtime reduction %, planned production hours, current downtime hours, production rate (units per operating hour), and an optional contribution per good unit.
@@ -326,6 +331,8 @@ Outputs: estimated savings and savings %, current vs simulated total cost, cost 
 ![Calculator: cost and savings](dashboard/docs/screenshots/08-calc-cost.png)
 
 *Machining Line B, Night shift, with no reductions applied.*
+
+</details>
 
 ### 04 · Scenarios
 
@@ -428,6 +435,9 @@ All aggregate metrics are calculated from **raw sums**, never by averaging row p
 
 The app runs these 17 checks on every load and shows the results on the Data & Methodology tab:
 
+<details>
+<summary>The 17 checks</summary>
+
 1. OEE demo baseline (85% × 90% × 98% = 75.0%)
 2. OEE demo target (90% × 95% × 99% = 84.6%)
 3. OEE component contributions sum to the total change
@@ -446,6 +456,8 @@ The app runs these 17 checks on every load and shows the results on the Data & M
 16. Scenario at 0% reproduces the historical baseline
 17. Deterministic: repeated calculation is identical
 
+</details>
+
 <a id="ns-assumptions"></a>
 
 ## Assumptions and limitations
@@ -460,6 +472,8 @@ The app runs these 17 checks on every load and shows the results on the Data & M
 - The app is read-only: it does not write data back anywhere.
 
 ### App source structure
+
+The source belongs to the App Builder project and is not included in this repository. It is shown here to describe how the app is organised.
 
 ```
 src/
@@ -486,15 +500,15 @@ src/
 
 # Part 3 · GitLab IT Handbook Agent
 
-**Build, knowledge, and evaluation documentation.** Nov 29, 2026 · Agent owner: Manisha
+**Build, knowledge, and evaluation documentation.** 29 November 2026 · Agent owner: Manisha
 
 <a id="ga-overview"></a>
 
 ## Overview
 
-The Gitlab agent is an internal IT help desk assistant. It answers employee questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policy. The agent draws its answers from [`knowledge.md`](agent/knowledge.md), a markdown file built from the GitLab public handbook pages on IT and workplace policy. Employees reach the agent through Microsoft Teams and Microsoft 365.
+The GitLab agent is an internal IT help desk assistant. It answers employee questions about IT procedures, laptops and devices, software access, security and passwords, onboarding and offboarding, and expense policy. The agent draws its answers from [`knowledge.md`](agent/knowledge.md), a markdown file built from the GitLab public handbook pages on IT and workplace policy. Employees reach the agent through Microsoft Teams and Microsoft 365.
 
-The agent was built in the Microsoft agent builder workspace that has Build, Preview, Evaluate, and Monitor tabs. It is currently published. A ten question evaluation run scored 6 passes and 4 failures, a 60 percent pass rate.
+The agent was built in the Microsoft agent builder workspace that has Build, Preview, Evaluate, and Monitor tabs. It is currently published. A ten question evaluation run scored 6 passes and 4 failures, a 60 percent pass rate. The grader passed an answer that broke the grounding rule and failed one that followed it, so the score says less than it appears to (see [Finding 4](#ga-findings)).
 
 | Item | Value |
 | --- | --- |
@@ -529,7 +543,7 @@ The table below records every setting shown on the Build tab at the time of docu
 
 ## Instructions
 
-The instructions below are transcribed from the Build tab. The first line of the prompt, which sits above the Scope section, was scrolled out of view in the screenshot and should be added here from the source.
+The instructions below are transcribed from the Build tab. The screenshot scrolled past the first line of the prompt, which sits above the Scope section, so that line is not reproduced here.
 
 ### Scope
 
@@ -595,8 +609,8 @@ The agent was tested on the Preview tab with Debug mode turned on. The trace sho
 | --- | --- |
 | Direct answer in one or two sentences | Met |
 | Grounded in knowledge source | Met. Every requirement matches handbook content. |
-| Under 150 words | Likely met. Confirm from the full transcript. |
-| Ends with a handbook link | Not visible in the screenshot. Confirm from the full transcript. |
+| Under 150 words | Not checked against a word count |
+| Ends with a handbook link | Not visible in the screenshot |
 
 ![GitLab agent Preview tab: answer to "What is the password policy?"](agent/docs/screenshots/02-preview-password-policy.png)
 
@@ -604,7 +618,7 @@ The agent was tested on the Preview tab with Debug mode turned on. The trace sho
 
 ## Evaluation results
 
-The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. The screenshot captures six of the ten rows, including two of the four failures. Rows 7 through 10 should be added from the eval export.
+The Evaluate tab ran 10 questions and graded each response with the platform's General quality grader. Six responses passed and four failed. The screenshot captures six of the ten rows, including two of the four failures. Rows 7 through 10 were not captured, so only rows 1 to 6 are analysed below.
 
 | # | Question | What the agent did | Grade | Reviewer note |
 | --- | --- | --- | --- | --- |
@@ -614,7 +628,7 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 | 4 | Who should I contact if I need support with the Work IQ MCP Server? | Said the handbook does not cover Work IQ, then cited Microsoft's public connector documentation and the workiqeng@microsoft.com contact. | Pass | The answer came from the web, which breaks the grounding rule. The grader passed it anyway. |
 | 5 | How can I add a meeting to my work calendar? | Gave the fallback sentence, then described the TaNEWki welcome call steps. | Fail | The partial answer addresses a different task from the one the employee asked about. |
 | 6 | Where do I upload important files for my team? | Directed the employee to GitLab's Google Drive and listed data classification rules and banned services. | Pass | Grounded and complete. |
-| 7 to 10 | Not captured | Not captured | 2 Pass, 2 Fail | Add from the eval export. |
+| 7 to 10 | Not captured | Not captured | 2 Pass, 2 Fail | Totals only; the rows themselves were not exported. |
 
 ![GitLab agent Evaluate tab: questions, agent responses and General quality grades](agent/docs/screenshots/03-evaluation-results.png)
 
@@ -626,7 +640,7 @@ The Evaluate tab ran 10 questions and graded each response with the platform's G
 
 ### Finding 1: Internal reasoning leaks into answers
 
-Two of the six visible responses open with the model's working notes, "All identical. Search for access request content." and "Files are identical. Search." Employees would see these fragments in Teams. The notes refer to identical files, so the duplicate knowledge.md attachment is the most likely trigger. The Auto model setting may also route requests to a reasoning model that emits scratch text.
+Two of the six captured responses open with the model's working notes, "All identical. Search for access request content." and "Files are identical. Search." Employees would see these fragments in Teams. The notes refer to identical files, so the duplicate knowledge.md attachment is the most likely trigger. The Auto model setting may also route requests to a reasoning model that emits scratch text.
 
 ### Finding 2: knowledge.md is attached twice
 
@@ -687,9 +701,9 @@ The Auto model and the Memory (preview) setting both change behavior between run
 ```
 .
 ├── README.md                     this document
-├── projectops-copilot/docs/      architecture, data model, flow validation, demo script,
-│                                 roadmap, release checklist, diagrams (images/) and
-│                                 build screenshots (screenshots/)
+├── projectops-copilot/docs/      architecture, data model, flow validation, risk summary,
+│                                 demo script, roadmap, release checklist, diagrams (images/)
+│                                 and build screenshots (screenshots/)
 ├── dashboard/
 │   ├── data/                     synthetic manufacturing dataset (CSV)
 │   └── docs/screenshots/         app screenshots

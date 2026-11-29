@@ -22,3 +22,11 @@ projectops-copilot/screenshots-raw/
 
 # Word export embeds uncropped screenshots; review before publishing
 projectops-copilot/docs/*.docx
+
+# Private publishing notes
+PUBLISHING.md
+
+# Site build output
+site/node_modules/
+site/dist/
+site/.astro/
