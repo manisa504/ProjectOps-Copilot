@@ -1,14 +1,14 @@
 # Copilot Agent Portfolio · Manisha Shah
 
-I build Microsoft Copilot agents that answer questions from company data, run business workflows, and give managers a clear view of operations. This portfolio shows three working examples and the testing process I use before any agent reaches employees.
+I build Microsoft Copilot agents that answer questions from company data, run business workflows, and give managers a clear view of operations. This portfolio shows three working examples, how I test an agent before employees use it, and how I would roll out Copilot Studio across a business.
 
-**Video walkthroughs (about 2 minutes each):** [ProjectOps Copilot](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/) · [Northstar Manufacturing Intelligence](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/) · [How I test an agent](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/)
+**Start here: three short videos (about 2 minutes each)**
 
-**[ProjectOps Copilot](#projectops-summary)** lets project managers ask about project status and risk in plain English.
-**[Northstar Manufacturing Intelligence](#northstar-summary)** gives plant managers a live dashboard with what-if planning for downtime, defects and cost.
-**[IT Help Desk Agent](#how-i-test)** answers employee IT questions in Teams and hands off anything it cannot answer.
+- [ProjectOps Copilot](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/): project managers ask about status and risk in plain English.
+- [Northstar Manufacturing Intelligence](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/): plant managers see where output is lost and test fixes before spending money.
+- [How I test an agent](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/): an IT help desk agent in Teams, and what testing found before release.
 
-All data is synthetic or public. Video music: Sascha Ende, ende.app (CC BY 4.0).
+[Full portfolio page](https://manisa504.github.io/ProjectOps-Copilot/) · All data shown is sample data or public content.
 
 ---
 
@@ -16,27 +16,27 @@ All data is synthetic or public. Video music: Sascha Ende, ende.app (CC BY 4.0).
 
 ## ProjectOps Copilot
 
-**Why this matters:** Lets a project manager ask about project status and risk in plain English instead of digging through spreadsheets.
+**Why this matters:** A project manager can ask about project status and risk in plain English instead of digging through spreadsheets.
 
-- Reads live project and activity records and answers in plain language.
-- Separates figures it looked up from figures it calculated, and never invents records.
-- Includes a workflow I built that returns a written risk summary for any project, connected to the agent as a tool.
-- Instructions are written around how engineering teams work: RFIs, submittals, schedule float and change orders.
+- Answers from the actual project records, not from guesswork.
+- Shows which figures it looked up and which it calculated, and never invents records, dates or budgets.
+- Comes with an automated workflow I built that writes a risk summary for a project, connected to the agent so it can call on it.
+- Speaks the language of engineering project teams: RFIs, submittals, schedule float and change orders.
 
 ![ProjectOps Copilot answering a portfolio status question](projectops-copilot/docs/screenshots/06-chat-portfolio-status.png)
 
-*Portfolio status answered from the project records: 10 active projects, $99.75M approved budget.*
+*Asked for portfolio status, the agent reads the records: 10 active projects and $99.75M in approved budget.*
 
 <a id="northstar-summary"></a>
 
 ## Northstar Manufacturing Intelligence
 
-**Why this matters:** Gives plant managers one dashboard for output, downtime and cost, with what-if planning.
+**Why this matters:** A plant manager gets one dashboard for output, downtime and cost, and can test an improvement before paying for it.
 
-- 90 days of shift data across three production lines, with efficiency (OEE) of 84.3% for the plant.
-- Finds the weakest line (Machining Line B, 79.1% against 88.7% for the best) and its biggest loss, 215 hours of downtime.
-- What-if calculators and scenarios show the effect of cutting downtime or defects before money is spent. The modest scenario adds about 85,000 good units.
-- Every figure is calculated in the app. No AI model estimates any number.
+- Covers 90 days of shift data across three production lines. Overall equipment effectiveness, the standard measure of how productive a plant is, is 84.3%.
+- Points to the weakest line (Machining Line B, 79.1% against 88.7% for the best) and its biggest loss: 215 hours of downtime.
+- What-if calculators show the effect of cutting downtime or defects. A modest improvement plan adds about 85,000 good units over the 90 days.
+- Every figure is calculated from the data. No AI model estimates any number.
 
 ![Northstar dashboard](dashboard/docs/screenshots/01-command-center.png)
 
@@ -44,53 +44,53 @@ All data is synthetic or public. Video music: Sascha Ende, ende.app (CC BY 4.0).
 
 ## How I test an agent before release
 
-**The agent I tested:** the IT Help Desk Agent. It answers employee IT questions in Teams and sends anything it cannot answer to the help desk.
+**The agent:** an IT help desk agent that answers employee questions in Microsoft Teams and sends anything it cannot answer to the help desk.
 
-**Why this matters:** An agent that answers wrongly in front of employees costs trust quickly. Testing finds those problems before launch, and a score alone does not.
+**Why this matters:** An agent that gives a wrong answer in front of employees loses their trust quickly. Testing catches those problems before launch, and an automated score on its own does not.
 
 **My process**
 
-1. Write realistic employee questions, including ones the agent should refuse.
-2. Run them all through the agent's built-in evaluation.
-3. Read every answer, not only the score.
+1. Write realistic employee questions, including ones the agent should decline.
+2. Run them through the platform's built-in evaluation.
+3. Read every answer, not just the score.
 4. Trace each problem to its cause.
-5. Fix the cause, then rerun the same questions so results compare directly.
+5. Fix the cause, then rerun the same questions so the results compare directly.
 
-**Baseline:** 6 of 10 questions passed (60%).
+**Starting score:** 6 of 10 questions passed (60%).
 
 **What testing caught**
 
-- **Internal notes appeared in answers.** Employees would have seen the model's working notes in Teams.
-- **A knowledge file was attached twice,** the likely cause of those notes.
-- **Web search was on,** although the agent was told to use only the company handbook. It cited an outside source.
-- **Inconsistent fallback.** When it could not answer, it sometimes added partial content that confused the reply.
-- **The grader was unreliable.** It passed an answer that broke the rules and failed one that followed them. A score measures how helpful an answer looks, not whether the agent behaves as designed, so I check each answer against the written rules.
+- **Internal notes in answers.** Some replies began with the AI's working notes, which employees would have seen in Teams.
+- **A knowledge file attached twice,** the likely cause of those notes.
+- **Web search switched on,** although the agent was told to use only the company handbook. It quoted an outside source.
+- **Unclear "I don't know" replies.** When it could not answer, it sometimes added partial information that confused the reply.
+- **An unreliable automatic grader.** It passed an answer that broke the rules and failed one that followed them. The score measured how helpful an answer looked, not whether the agent followed its rules, so I check each answer against the written rules myself.
 
-**Recommended fixes:** remove the duplicate file, turn off web search, require a clean final answer with a handbook link, fix one exact "I can't answer" wording, and grade against those rules.
+**Recommended fixes:** remove the duplicate file, turn off web search, require a clean answer that ends with a handbook link, use one fixed wording for "I can't answer that", and grade every answer against the agent's own rules.
 
 ![Evaluation results](agent/docs/screenshots/03-evaluation-results.png)
 
-*Ten-question evaluation with pass and fail grades.*
+*The ten-question evaluation, with each answer graded pass or fail.*
 
 <a id="rollout"></a>
 
 ## How I would roll out Copilot Studio
 
-**First 30 days.** I would take over the agents and apps already in place, confirm who owns each one, and pick two or three high-value use cases with practice leaders.
+**First 30 days.** Take over the agents and apps already in place, confirm who owns each one, and agree two or three high-value use cases with business leaders.
 
-**Days 31 to 60.** I would build or move those use cases into Copilot, test each one against a written checklist before release, and train the first group of users.
+**Days 31 to 60.** Build those use cases in Copilot Studio, or move them into it, test each one against a written checklist before release, and train the first group of users.
 
-**Days 61 to 90.** I would publish the agents that pass testing, track usage and feedback, and report results and next priorities to leadership.
+**Days 61 to 90.** Publish the agents that pass testing, track usage and feedback, and report results and next priorities to leadership.
 
-Each agent gets a named business owner, a support route, and a review before it goes live.
+Every agent gets a named business owner, a support route, and a review before it goes live.
 
 ---
 
 # Technical appendix
 
-Detail for technical reviewers: architecture, data model, build screenshots, implementation status, methodology and the full evaluation record. It is not needed to follow the summary above.
+The full case-study write-ups for technical reviewers: architecture, data model, build screenshots, calculation methods and the complete evaluation record. None of it is needed to follow the summary above.
 
-The sections below are the original case-study write-ups. ProjectOps and Northstar use synthetic data, and the help desk agent uses public GitLab handbook content. These are portfolio case studies, not deployable solution packages, and do not imply endorsement by any employer or client.
+ProjectOps and Northstar use sample data, and the help desk agent uses public GitLab handbook content. These case studies do not imply endorsement by any employer or client. Video music: Sascha Ende, ende.app (CC BY 4.0).
 
 <a id="projectops-copilot"></a>
 
@@ -217,7 +217,7 @@ Microsoft Copilot Studio · Microsoft Dataverse · Microsoft Power Automate · P
 
 #### Scope and release note
 
-This is a case study, not a deployable application package. No tenant-specific solution export is included. Records shown are synthetic.
+No tenant-specific solution export is included, and the records shown are synthetic.
 
 ---
 
