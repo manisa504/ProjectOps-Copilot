@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.550
+Project managers spend hours chasing status across spreadsheets and email.
+
+00:00:05.550 --> 00:00:08.557
+ProjectOps Copilot is an AI agent I built in
+
+00:00:08.557 --> 00:00:12.910
+Microsoft Copilot Studio, so they can simply ask.
+
+00:00:13.503 --> 00:00:15.941
+It starts with clear instructions.
+
+00:00:15.941 --> 00:00:20.167
+I wrote the agent's role, its mission, and its rules.
+
+00:00:20.167 --> 00:00:23.975
+Never invent project records, dates or budgets.
+
+00:00:23.975 --> 00:00:26.634
+Keep facts separate from calculations.
+
+00:00:26.634 --> 00:00:29.269
+And ask before changing anything.
+
+00:00:29.269 --> 00:00:31.568
+It also knows where to stop: it
+
+00:00:31.568 --> 00:00:35.387
+won't approve designs or certify compliance.
+
+00:00:36.003 --> 00:00:39.184
+Behind the agent is real, structured data.
+
+00:00:39.184 --> 00:00:42.098
+I set up a projects table in Microsoft Dataverse
+
+00:00:42.098 --> 00:00:45.372
+and loaded sample projects, each with a client, a
+
+00:00:45.372 --> 00:00:49.017
+manager, a status, a budget and dates.
+
+00:00:49.494 --> 00:00:52.965
+Each project has activities underneath it: tasks with
+
+00:00:52.965 --> 00:00:57.900
+owners, phases, planned dates and schedule float.
+
+00:00:57.900 --> 00:01:01.626
+Every activity carries its project's ID, so the agent can
+
+00:01:01.626 --> 00:01:05.619
+move from the whole portfolio down to a single task.
+
+00:01:06.491 --> 00:01:08.941
+Now a manager can just ask.
+
+00:01:08.941 --> 00:01:11.611
+What's the status of the portfolio?
+
+00:01:11.611 --> 00:01:16.069
+The agent reads the records and answers: ten active projects,
+
+00:01:16.069 --> 00:01:20.202
+ninety-nine point seven five million dollars in approved budget, six
+
+00:01:20.202 --> 00:01:24.381
+on track, three at risk, and one on hold.
+
+00:01:24.997 --> 00:01:27.551
+It also labels its own maths.
+
+00:01:27.551 --> 00:01:30.489
+The weighted completion figure is marked as the agent's
+
+00:01:30.489 --> 00:01:34.529
+calculation, so nobody mistakes it for a stored number.
+
+00:01:34.529 --> 00:01:36.886
+Ask for a project list, and it reads the
+
+00:01:36.886 --> 00:01:40.797
+table directly and says exactly what it returned.
+
+00:01:41.495 --> 00:01:45.384
+For risk questions, I built a workflow in Power Automate.
+
+00:01:45.384 --> 00:01:48.415
+Give it a project ID, and it pulls that project and
+
+00:01:48.415 --> 00:01:52.954
+its activities, then an AI step writes a risk summary.
+
+00:01:52.954 --> 00:01:55.102
+I published the workflow and connected it
+
+00:01:55.102 --> 00:01:57.434
+to the agent as a tool.
+
+00:01:58.005 --> 00:02:00.373
+Good answers need clean data.
+
+00:02:00.373 --> 00:02:03.520
+A second workflow checks every activity and matches it to
+
+00:02:03.520 --> 00:02:07.908
+exactly one project, setting aside anything that doesn't fit.
+
+00:02:07.908 --> 00:02:12.412
+It processed all ninety-nine activity records in a single run.
+
+00:02:12.993 --> 00:02:17.416
+Clear rules, real data, and workflows that do the heavy lifting.
+
+00:02:17.416 --> 00:02:20.805
+That's how I build an agent people can trust.

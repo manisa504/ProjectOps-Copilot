@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.683
+Building an agent is the easy part.
+
+00:00:02.683 --> 00:00:05.910
+Knowing whether it's ready for employees is harder.
+
+00:00:05.910 --> 00:00:09.613
+This is how I test an agent before it goes live.
+
+00:00:10.496 --> 00:00:13.433
+This agent answers employees' IT questions:
+
+00:00:13.433 --> 00:00:17.230
+laptops, passwords, software access and expenses.
+
+00:00:17.230 --> 00:00:20.515
+It draws its answers from the GitLab public handbook, and
+
+00:00:20.515 --> 00:00:25.646
+employees reach it in Microsoft Teams and Microsoft 365.
+
+00:00:26.495 --> 00:00:28.620
+I wrote its rules first.
+
+00:00:28.620 --> 00:00:30.791
+Answer only from the handbook.
+
+00:00:30.791 --> 00:00:32.799
+Start with a direct answer.
+
+00:00:32.799 --> 00:00:34.889
+End with a link to the source.
+
+00:00:34.889 --> 00:00:37.257
+If the answer isn't there, say so and
+
+00:00:37.257 --> 00:00:39.254
+send the employee to the help desk.
+
+00:00:39.254 --> 00:00:43.038
+And never ask for passwords or security codes.
+
+00:00:43.503 --> 00:00:46.928
+In preview, I asked about the password policy.
+
+00:00:46.928 --> 00:00:50.736
+It gave a short, direct answer that matched the handbook: at
+
+00:00:50.736 --> 00:00:57.492
+least twelve characters, no reuse, and multi-factor authentication wherever possible.
+
+00:00:57.993 --> 00:01:01.546
+Then I ran a ten-question evaluation, with questions an employee
+
+00:01:01.546 --> 00:01:05.400
+would really ask, including some the handbook doesn't cover.
+
+00:01:05.400 --> 00:01:07.420
+The baseline was sixty percent.
+
+00:01:07.420 --> 00:01:09.568
+Six passed, and four failed.
+
+00:01:09.568 --> 00:01:11.333
+But I didn't stop at the score.
+
+00:01:11.333 --> 00:01:13.747
+I read every answer.
+
+00:01:14.490 --> 00:01:17.091
+That's where the real problems showed up.
+
+00:01:17.091 --> 00:01:20.016
+Some answers began with the model's internal notes,
+
+00:01:20.016 --> 00:01:22.443
+which employees would have seen in Teams.
+
+00:01:22.443 --> 00:01:24.939
+A knowledge file was attached twice.
+
+00:01:24.939 --> 00:01:27.505
+And web search was switched on, even though the
+
+00:01:27.505 --> 00:01:30.105
+agent was told to use only the handbook.
+
+00:01:30.105 --> 00:01:32.891
+It quoted an outside source.
+
+00:01:33.496 --> 00:01:36.340
+And the grader itself was unreliable.
+
+00:01:36.340 --> 00:01:38.744
+It passed an answer that broke the rules,
+
+00:01:38.744 --> 00:01:41.727
+and failed one that followed them exactly.
+
+00:01:41.727 --> 00:01:44.932
+A score shows how helpful an answer looks,
+
+00:01:44.932 --> 00:01:48.228
+not whether the agent behaves as designed.
+
+00:01:48.995 --> 00:01:51.154
+So the fixes are specific.
+
+00:01:51.154 --> 00:01:53.035
+Remove the duplicate file.
+
+00:01:53.035 --> 00:01:54.893
+Turn off web search.
+
+00:01:54.893 --> 00:01:57.610
+Require a clean answer with a handbook link.
+
+00:01:57.610 --> 00:02:01.730
+And grade every answer against the agent's own rules.
+
+00:02:02.498 --> 00:02:05.087
+Test the answers, not just the score.
+
+00:02:05.087 --> 00:02:08.314
+That's how an agent earns employees' trust.

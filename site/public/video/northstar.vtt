@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.867
+A plant manager needs to know two things: where output
+
+00:00:03.867 --> 00:00:07.245
+is being lost, and what it's worth to fix it.
+
+00:00:07.245 --> 00:00:11.424
+I built Northstar in Copilot Studio to answer both.
+
+00:00:12.006 --> 00:00:13.794
+The command center shows the plant at a
+
+00:00:13.794 --> 00:00:17.869
+glance: twelve key numbers, weekly output against target,
+
+00:00:17.869 --> 00:00:20.980
+and every production line ranked by efficiency.
+
+00:00:20.980 --> 00:00:23.720
+Filters for date, line and shift update
+
+00:00:23.720 --> 00:00:26.320
+everything on the page at once.
+
+00:00:27.006 --> 00:00:30.176
+Across ninety days and three production lines, the plant
+
+00:00:30.176 --> 00:00:34.471
+runs at eighty-four point three percent overall equipment effectiveness.
+
+00:00:34.471 --> 00:00:36.422
+But the lines are not equal.
+
+00:00:36.422 --> 00:00:40.148
+Packaging Line C leads at eighty-eight point seven.
+
+00:00:40.148 --> 00:00:44.385
+Machining Line B trails at seventy-nine point one.
+
+00:00:45.001 --> 00:00:47.625
+The performance view shows why.
+
+00:00:47.625 --> 00:00:50.063
+Line B lost two hundred fifteen hours to
+
+00:00:50.063 --> 00:00:53.616
+downtime, the largest single loss in the plant.
+
+00:00:53.616 --> 00:00:56.239
+And across the plant, mechanical failure is the
+
+00:00:56.239 --> 00:01:00.383
+top reason, at a hundred and seventy-five hours.
+
+00:01:01.000 --> 00:01:03.601
+Then come the what-if calculators.
+
+00:01:03.601 --> 00:01:06.294
+What if we cut downtime by fifteen percent?
+
+00:01:06.294 --> 00:01:08.814
+Or reduce defects by a fifth?
+
+00:01:08.814 --> 00:01:11.913
+Move a slider, and the app shows the recovered hours,
+
+00:01:11.913 --> 00:01:16.521
+the extra good units, and the change in cost, instantly.
+
+00:01:16.998 --> 00:01:21.955
+Two more calculators break efficiency into availability, performance and quality, and
+
+00:01:21.955 --> 00:01:27.504
+estimate savings by cost category, without counting the same saving twice.
+
+00:01:28.004 --> 00:01:31.290
+Scenarios put it all side by side: today's
+
+00:01:31.290 --> 00:01:35.922
+baseline, an optimized plan, and a high-performance plan.
+
+00:01:35.922 --> 00:01:38.975
+The modest optimized plan alone adds about
+
+00:01:38.975 --> 00:01:42.504
+eighty-five thousand good units over the period.
+
+00:01:42.993 --> 00:01:46.464
+Every figure is calculated directly from the data.
+
+00:01:46.464 --> 00:01:49.181
+No AI model estimates a number.
+
+00:01:49.181 --> 00:01:53.570
+Seventeen built-in checks verify the maths every time the app loads,
+
+00:01:53.570 --> 00:01:57.957
+and unusual records in the data are flagged, not hidden.
+
+00:01:58.504 --> 00:02:01.023
+Northstar turns shift records into decisions
+
+00:02:01.023 --> 00:02:03.623
+a plant manager can act on.

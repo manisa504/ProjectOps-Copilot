@@ -1,0 +1,50 @@
+---
+import '../../styles/global.css';
+import { site } from '../../config';
+import { videos } from '../../videos';
+export function getStaticPaths() { return videos.map(v => ({ params: { slug: v.slug }, props: { v } })); }
+const { v } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const others = videos.filter(o => o.slug !== v.slug);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{v.title} · {site.name}</title>
+  <meta name="description" content={v.blurb} />
+  <meta property="og:title" content={`${v.title} · ${site.name}`} />
+  <meta property="og:description" content={v.blurb} />
+  <meta property="og:image" content={`https://manisa504.github.io${base}video/${v.slug}.jpg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+<main class="watch">
+  <div class="wrap">
+    <a class="back" href={base}>← {site.name} · {site.role}</a>
+    <div class="eyebrow">Video walkthrough · {v.length}</div>
+    <h1 class="wt">{v.title}</h1>
+    <div class="player">
+      <video id="vid" controls autoplay muted playsinline preload="auto" poster={`${base}video/${v.slug}.jpg`}>
+        <source src={`${base}video/${v.slug}.mp4`} type="video/mp4" />
+        <track kind="captions" src={`${base}video/${v.slug}.vtt`} srclang="en" label="English" />
+      </video>
+      <button id="snd" class="snd" type="button">▶ Play with sound</button>
+    </div>
+    <p class="body wb">{v.blurb}</p>
+    <div class="more">
+      <span>More walkthroughs</span>
+      {others.map(o => <a href={`${base}watch/${o.slug}/`}>{o.title} <em>{o.length}</em></a>)}
+      <a href={base}>Full portfolio →</a>
+    </div>
+  </div>
+</main>
+<script is:inline>
+  const v=document.getElementById('vid'), b=document.getElementById('snd');
+  const hide=()=>b.style.display='none';
+  b.addEventListener('click',()=>{v.currentTime=0;v.muted=false;v.play();hide();});
+  v.addEventListener('volumechange',()=>{if(!v.muted)hide();});
+</script>
+</body>
+</html>

@@ -2,13 +2,13 @@
 
 I build Microsoft Copilot agents that answer questions from company data, run business workflows, and give managers a clear view of operations. This portfolio shows three working examples and the testing process I use before any agent reaches employees.
 
-<!-- Add the 2-minute demo video link here once it is recorded: **[Watch the 2-minute overview](VIDEO_URL)** -->
+**Video walkthroughs (about 2 minutes each):** [ProjectOps Copilot](https://manisa504.github.io/ProjectOps-Copilot/watch/projectops/) · [Northstar Manufacturing Intelligence](https://manisa504.github.io/ProjectOps-Copilot/watch/northstar/) · [How I test an agent](https://manisa504.github.io/ProjectOps-Copilot/watch/helpdesk/)
 
 **[ProjectOps Copilot](#projectops-summary)** lets project managers ask about project status and risk in plain English.
 **[Northstar Manufacturing Intelligence](#northstar-summary)** gives plant managers a live dashboard with what-if planning for downtime, defects and cost.
 **[IT Help Desk Agent](#how-i-test)** answers employee IT questions in Teams and hands off anything it cannot answer.
 
-All data is synthetic or public.
+All data is synthetic or public. Video music: Sascha Ende, ende.app (CC BY 4.0).
 
 ---
 

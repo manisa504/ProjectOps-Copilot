@@ -30,3 +30,13 @@ PUBLISHING.md
 site/node_modules/
 site/dist/
 site/.astro/
+
+# Video work files
+brag-output/work/
+
+# Video build files
+brag-output/videos/*/work/
+brag-output/videos/node_modules
+
+# Video build masters (published copies live in site/public/video)
+brag-output/
