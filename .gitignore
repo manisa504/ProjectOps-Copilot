@@ -16,3 +16,9 @@
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Raw, uncropped screenshot archive (browser URLs, tenant IDs, account names)
+projectops-copilot/screenshots-raw/
+
+# Word export embeds uncropped screenshots; review before publishing
+projectops-copilot/docs/*.docx
